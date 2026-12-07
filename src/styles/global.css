@@ -1,0 +1,583 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme {
+  --font-display: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-studio-cream: #f6efe6;
+  --color-studio-oat: #e8dccb;
+  --color-wood-walnut: #8c5a3c;
+  --color-clay-terracotta: #c86d51;
+  --color-accent-teal: #1f7a7a;
+  --color-accent-teal-bright: #2fa4a4;
+  --color-plant-sage: #6e8b6b;
+  --color-ink-espresso: #2b2523;
+  --color-glow-amber: #f4b860;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--studio-cream);
+    color: var(--ui-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    selection-background-color: var(--accent-teal-soft);
+  }
+
+  ::selection {
+    background-color: var(--accent-teal-soft);
+    color: var(--ink-espresso);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  [role='button'],
+  a,
+  input {
+    outline: none;
+  }
+
+  button:focus-visible,
+  [role='button']:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2.5px solid var(--accent-teal-bright);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom tactile range slider for the 24-hour Studio Clock scrubber */
+.studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #192342 0%,
+    #2c3e6b 18%,
+    #f7c6a3 26%,
+    #a8d8f0 40%,
+    #7ec4e8 54%,
+    #f7b267 72%,
+    #824c6b 81%,
+    #131b33 95%,
+    #192342 100%
+  );
+  border: 1px solid rgba(43, 37, 35, 0.2);
+  cursor: pointer;
+}
+
+.studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ui-surface-solid);
+  border: 2.5px solid var(--ink-espresso);
+  box-shadow: 0 2px 6px rgba(43, 37, 35, 0.28);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: var(--glow-amber);
+}
+
+.studio-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ui-surface-solid);
+  border: 2.5px solid var(--ink-espresso);
+  box-shadow: 0 2px 6px rgba(43, 37, 35, 0.28);
+  cursor: pointer;
+}
+
+/* Reduced Motion Global Support (System OR Manual Studio Toggle) */
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reduced-motion='system'] *,
+  [data-reduced-motion='system'] *::before,
+  [data-reduced-motion='system'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Phase 2: 2.5D Home Studio Ambient Motion & Interactive Physics
+   ========================================================================== */
+
+/* 4-Layer Hardware-Accelerated Pointer Parallax */
+.studio-layer-0 {
+  transform: translate3d(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -2.5px), 0);
+}
+.studio-layer-1 {
+  transform: translate3d(calc(var(--mx, 0) * -8px), calc(var(--my, 0) * -4.5px), 0);
+}
+.studio-layer-2 {
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -7px), 0);
+}
+.studio-layer-3 {
+  transform: translate3d(calc(var(--mx, 0) * -19px), calc(var(--my, 0) * -9px), 0);
+}
+
+/* Interactive Studio Hit-Areas */
+.studio-interactive {
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+}
+
+.studio-interactive:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 6px var(--accent-teal-bright));
+}
+
+/* Shelf Artifact Lift */
+.shelf-artifact {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+}
+
+.shelf-artifact:hover,
+.shelf-artifact:focus-visible {
+  transform: translateY(-6px) rotate(-1.5deg);
+  filter: drop-shadow(0 8px 10px rgba(43, 37, 35, 0.24)) drop-shadow(0 0 6px rgba(244, 184, 96, 0.45));
+}
+
+/* Corkboard Sticky Note Playful Wobble */
+.sticky-note {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center top;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sticky-note:hover,
+.sticky-note:focus-visible {
+  transform: rotate(3.5deg) scale(1.06);
+}
+
+/* Wall Mailbox Flag Flip */
+.mailbox-flag {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mailbox-group:hover .mailbox-flag,
+.mailbox-group:focus-visible .mailbox-flag {
+  transform: rotate(-68deg);
+}
+
+/* Wardrobe Swing Doors */
+.wardrobe-door-left {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.wardrobe-door-right {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.wardrobe-open .wardrobe-door-left {
+  transform: scaleX(0.14) skewY(8deg);
+  opacity: 0.88;
+}
+
+.wardrobe-open .wardrobe-door-right {
+  transform: scaleX(0.14) skewY(-8deg);
+  opacity: 0.88;
+}
+
+/* Wardrobe Hanger Sway */
+.wardrobe-garment {
+  transform-box: fill-box;
+  transform-origin: center top;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wardrobe-garment:hover {
+  transform: rotate(3deg) translateY(-1px);
+}
+
+/* Ambient Keyframes */
+@keyframes studio-steam {
+  0% {
+    transform: translateY(0px) scaleX(0.95);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-22px) scaleX(1.12);
+    opacity: 0;
+  }
+}
+
+.anim-steam-1 {
+  animation: studio-steam 3.4s ease-in-out infinite;
+}
+.anim-steam-2 {
+  animation: studio-steam 3.4s ease-in-out 1.1s infinite;
+}
+.anim-steam-3 {
+  animation: studio-steam 3.4s ease-in-out 2.2s infinite;
+}
+
+@keyframes studio-curtain-sway {
+  0%,
+  100% {
+    transform: skewX(0deg);
+  }
+  50% {
+    transform: skewX(1.8deg);
+  }
+}
+
+.anim-curtain {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: studio-curtain-sway 7s ease-in-out infinite;
+}
+
+@keyframes studio-leaf-breathe {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+.anim-leaf-slow {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: studio-leaf-breathe 6.5s ease-in-out infinite;
+}
+
+.anim-leaf-alt {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: studio-leaf-breathe 8s ease-in-out 1.4s infinite reverse;
+}
+
+@keyframes studio-cloud-drift {
+  0% {
+    transform: translateX(-18px);
+  }
+  50% {
+    transform: translateX(22px);
+  }
+  100% {
+    transform: translateX(-18px);
+  }
+}
+
+.anim-cloud-1 {
+  animation: studio-cloud-drift 28s ease-in-out infinite;
+}
+.anim-cloud-2 {
+  animation: studio-cloud-drift 36s ease-in-out 4s infinite reverse;
+}
+
+@keyframes studio-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-star-1 {
+  animation: studio-twinkle 3.2s ease-in-out infinite;
+}
+.anim-star-2 {
+  animation: studio-twinkle 4.4s ease-in-out 1.3s infinite;
+}
+
+@keyframes studio-rain-fall {
+  0% {
+    transform: translate(0, -18px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-18px, 64px);
+    opacity: 0;
+  }
+}
+
+.anim-rain-drop {
+  animation: studio-rain-fall 1.15s linear infinite;
+}
+
+@keyframes studio-dust-mote {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(9px, -11px);
+    opacity: 0.85;
+  }
+}
+
+.anim-dust {
+  animation: studio-dust-mote 7.5s ease-in-out infinite;
+}
+
+@keyframes studio-code-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-code-blink {
+  animation: studio-code-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes studio-frame-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.award-wall-focused .frame-sheen-1 {
+  animation: studio-frame-sheen 1.1s ease-out 0.1s forwards;
+}
+.award-wall-focused .frame-sheen-2 {
+  animation: studio-frame-sheen 1.1s ease-out 0.35s forwards;
+}
+.award-wall-focused .frame-sheen-3 {
+  animation: studio-frame-sheen 1.1s ease-out 0.6s forwards;
+}
+
+@keyframes studio-pet-heart {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.anim-pet-heart {
+  animation: studio-pet-heart 1.2s ease-out forwards;
+}
+
+/* ==========================================================================
+   Phase 3: Faceless Character Rig Motion Keyframes
+   ========================================================================== */
+
+@keyframes char-typing-l {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  45% {
+    transform: translateY(-2.4px);
+  }
+}
+
+@keyframes char-typing-r {
+  0%,
+  100% {
+    transform: translateY(-1.8px);
+  }
+  50% {
+    transform: translateY(1.2px);
+  }
+}
+
+.char-arm-type-l {
+  animation: char-typing-l 0.42s ease-in-out infinite;
+}
+.char-arm-type-r {
+  animation: char-typing-r 0.36s ease-in-out 0.14s infinite;
+}
+
+@keyframes char-walk-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.char-walking-body {
+  animation: char-walk-bob 0.34s ease-in-out infinite;
+}
+
+@keyframes char-leg-swing {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+.char-leg-l {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: char-leg-swing 0.34s ease-in-out infinite;
+}
+
+.char-leg-r {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: char-leg-swing 0.34s ease-in-out 0.17s infinite;
+}
+
+@keyframes char-wave {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+.char-wave-arm {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: char-wave 0.65s ease-in-out infinite;
+}
+
+@keyframes char-sip-lift {
+  0%,
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  35%,
+  65% {
+    transform: translate(-14px, -24px) rotate(-14deg);
+  }
+}
+
+.char-sip-arm {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: char-sip-lift 2.6s ease-in-out infinite;
+}
+
+@keyframes char-stretch {
+  0%,
+  100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-6px) scaleY(1.03);
+  }
+}
+
+.char-stretch-torso {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: char-stretch 2.2s ease-in-out infinite;
+}
+
+@keyframes char-emote-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.char-emote-float {
+  animation: char-emote-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes char-sparkle-burst {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.char-sparkle-burst {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: char-sparkle-burst 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
