@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { isWardrobeHatId, isWardrobeOutfitId } from '../data/characterProfile';
 import {
+  DEFAULT_CHARACTER_APPEARANCE,
+  isWardrobeHatId,
+  isWardrobeOutfitId,
+} from '../data/characterProfile';
+import { solveCharacterPose } from './characterPoseSolver';
+import {
+  clampFloorFollowTarget,
   computeWalkDurationMs,
   getEmoteForAction,
   getGazeTransform,
@@ -12,9 +18,24 @@ import {
 } from './characterStateMachine';
 
 describe('characterStateMachine', () => {
-  it('skips entrance animation when reduced motion is enabled', () => {
-    expect(getInitialCharacterAction(false)).toBe('entering');
+  it('starts typing facing the monitor in full motion and seated-idle in reduced motion', () => {
+    expect(getInitialCharacterAction(false)).toBe('typing');
     expect(getInitialCharacterAction(true)).toBe('seated-idle');
+    expect(getWaypointForFocus('full').facing).toBe('work');
+    expect(DEFAULT_CHARACTER_APPEARANCE.glasses).toBe('none');
+  });
+
+  it('clamps click-to-follow floor coordinates cleanly inside walkable studio bounds', () => {
+    const farLeft = clampFloorFollowTarget(40, 200);
+    expect(farLeft.x).toBe(365);
+    expect(farLeft.y).toBe(664);
+
+    const farRight = clampFloorFollowTarget(1580, 880);
+    expect(farRight.x).toBe(1295);
+    expect(farRight.y).toBe(718);
+
+    const center = clampFloorFollowTarget(950, 690);
+    expect(center).toEqual({ x: 950, y: 690 });
   });
 
   it('moves headphones onto ears at dusk/night and keeps around neck during daylight', () => {
@@ -69,5 +90,22 @@ describe('characterStateMachine', () => {
     expect(isWardrobeOutfitId('databricks-airflow')).toBe(false);
     expect(isWardrobeHatId('ms-cs-baylor')).toBe(true);
     expect(isWardrobeHatId('python-pyspark')).toBe(false);
+  });
+
+  it('solves smooth persistent joint targets across poses without unmounting', () => {
+    const typingWork = solveCharacterPose('typing', 'work');
+    expect(typingWork.isTyping).toBe(true);
+    expect(typingWork.isWalking).toBe(false);
+
+    const coffee = solveCharacterPose('coffee-sip', 'work');
+    expect(coffee.showMugInRightHand).toBe(true);
+
+    const walkLeft = solveCharacterPose('walking', 'left');
+    expect(walkLeft.isWalking).toBe(true);
+    expect(walkLeft.torsoLeanDeg).toBeLessThan(0);
+
+    const wave = solveCharacterPose('extended-wave', 'front');
+    expect(wave.isWavingRight).toBe(true);
+    expect(wave.rightArmDeg).toBeLessThan(-100);
   });
 });

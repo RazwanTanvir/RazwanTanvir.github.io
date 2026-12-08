@@ -118,6 +118,7 @@ export function StudioCameraFrame({
             clock={clock}
             character={character}
             activeFocus={activeFocus}
+            isReducedMotion={isReducedMotion}
             isWardrobeOpen={isWardrobeOpen}
             onToggleWardrobeOpen={onToggleWardrobeOpen}
             onSelectFocus={onSelectFocus}

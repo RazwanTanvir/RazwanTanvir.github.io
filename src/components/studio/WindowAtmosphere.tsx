@@ -225,22 +225,22 @@ export function WindowFrameAndSill({
       <polygon points="290,400 298,392 522,392 530,400" fill="#EFE6D8" />
       <polygon points="290,400 298,392 522,392 530,400" fill={lighting.windowJambGlow} />
 
-      {/* Outer Walnut Window Frame */}
-      <path
-        d="M278 112 H542 V408 H278 Z M292 126 V396 H528 V126 Z"
-        fill="#8C5A3C"
-        fillRule="evenodd"
-        stroke="#2B2523"
-        strokeWidth="2"
-      />
+      {/* Outer Sculpted 3D Walnut Window Frame */}
+      <g filter="url(#soft-shadow-sm)">
+        <path
+          d="M278 112 H542 V408 H278 Z M292 126 V396 H528 V126 Z"
+          fill="url(#mat-walnut-front)"
+          fillRule="evenodd"
+          stroke="#4A2B18"
+          strokeWidth="1.3"
+          strokeOpacity="0.48"
+        />
+      </g>
 
-      {/* 2x3 Casement Mullion Bars */}
-      <g fill="#7A4C32" stroke="#2B2523" strokeWidth="1.5">
-        {/* Center vertical muntin */}
+      {/* 2x3 Beveled Casement Mullion Bars */}
+      <g fill="url(#mat-walnut-front)" stroke="#4A2B18" strokeWidth="1" strokeOpacity="0.45">
         <rect x="406" y="124" width="8" height="274" />
-        {/* Upper horizontal muntin */}
         <rect x="290" y="214" width="240" height="7" />
-        {/* Lower horizontal muntin */}
         <rect x="290" y="308" width="240" height="7" />
       </g>
 
@@ -284,51 +284,52 @@ export function WindowFrameAndSill({
         <path d="M542 103 Q535 240 538 422" fill="none" stroke="#DDD0BF" strokeWidth="2" />
       </g>
 
-      {/* Wide Walnut Windowsill */}
-      <g>
-        <rect x="268" y="401" width="284" height="15" rx="3" fill="#A67251" stroke="#2B2523" strokeWidth="1.8" />
-        <rect x="274" y="416" width="272" height="7" rx="2" fill="#6A412A" stroke="#2B2523" strokeWidth="1.4" />
-        {/* Warm sunlight top highlight on sill */}
+      {/* Wide Sculpted 3D Walnut Windowsill */}
+      <g filter="url(#soft-shadow-sm)">
+        <rect x="268" y="401" width="284" height="15" rx="3.5" fill="url(#mat-walnut-top)" stroke="#4A2B18" strokeWidth="1.2" strokeOpacity="0.45" />
+        <rect x="274" y="416" width="272" height="7" rx="2" fill="url(#mat-walnut-front)" stroke="#4A2B18" strokeWidth="1" strokeOpacity="0.4" />
         <rect x="276" y="402" width="268" height="3.5" rx="1.5" fill={lighting.windowJambGlow} />
       </g>
 
-      {/* Windowsill Micro-Props: Texas Mini Cactus + Terracotta Succulent + Hourglass */}
-      <g>
-        {/* Terracotta Pot + Mini Texas Saguaro Cactus */}
-        <ellipse cx="342" cy="402" rx="15" ry="3.5" fill="#2B2523" opacity="0.2" />
+      {/* Windowsill Micro-Props: 3D Glazed Ceramic Cactus + Blown-Glass Brass Hourglass */}
+      <g filter="url(#soft-shadow-sm)">
+        <ellipse cx="342" cy="402" rx="15" ry="3.5" fill="#2B2523" opacity="0.22" />
         <path
           d="M335 374 C335 360 349 360 349 374 V386 H335 Z"
-          fill="#6E8B6B"
-          stroke="#2B2523"
-          strokeWidth="1.5"
+          fill="url(#mat-leaf-3d)"
+          stroke="#2E422C"
+          strokeWidth="1.1"
+          strokeOpacity="0.55"
         />
         <path
           d="M335 377 C327 377 326 368 331 367 C334 367 334 372 335 373"
-          fill="#6E8B6B"
-          stroke="#2B2523"
-          strokeWidth="1.4"
+          fill="url(#mat-leaf-3d)"
+          stroke="#2E422C"
+          strokeWidth="1"
+          strokeOpacity="0.55"
         />
         <path
           d="M349 375 C356 375 357 366 352 365 C349 365 349 370 349 371"
-          fill="#6E8B6B"
-          stroke="#2B2523"
-          strokeWidth="1.4"
+          fill="url(#mat-leaf-3d)"
+          stroke="#2E422C"
+          strokeWidth="1"
+          strokeOpacity="0.55"
         />
-        <polygon points="330,384 354,384 350,401 334,401" fill="#C86D51" stroke="#2B2523" strokeWidth="1.5" />
-        <rect x="328" y="381" width="28" height="5" rx="1.5" fill="#D97E62" stroke="#2B2523" strokeWidth="1.4" />
+        <polygon points="330,384 354,384 350,401 334,401" fill="url(#mat-terracotta-cyl)" stroke="#5A281A" strokeWidth="1" strokeOpacity="0.45" />
+        <rect x="328" y="381" width="28" height="5" rx="2" fill="url(#mat-terracotta-cyl)" stroke="#5A281A" strokeWidth="0.9" strokeOpacity="0.45" />
 
-        {/* Small Brass & Glass Hourglass */}
-        <ellipse cx="478" cy="402" rx="10" ry="2.8" fill="#2B2523" opacity="0.18" />
-        <rect x="469" y="397" width="18" height="4" rx="1.5" fill="#D4A359" stroke="#2B2523" strokeWidth="1.3" />
-        <rect x="469" y="375" width="18" height="4" rx="1.5" fill="#D4A359" stroke="#2B2523" strokeWidth="1.3" />
+        {/* Small Turned Brass & Blown-Glass Hourglass */}
+        <ellipse cx="478" cy="402" rx="10" ry="2.8" fill="#2B2523" opacity="0.2" />
+        <rect x="469" y="397" width="18" height="4" rx="1.5" fill="url(#mat-gold-cylinder)" stroke="#6B4716" strokeWidth="0.9" strokeOpacity="0.5" />
+        <rect x="469" y="375" width="18" height="4" rx="1.5" fill="url(#mat-gold-cylinder)" stroke="#6B4716" strokeWidth="0.9" strokeOpacity="0.5" />
         <path
           d="M472 379 L484 379 L478 388 L484 397 L472 397 L478 388 Z"
-          fill="#F6EFE6"
-          fillOpacity="0.65"
+          fill="url(#mat-glass-dome)"
           stroke="#2B2523"
-          strokeWidth="1.2"
+          strokeWidth="0.9"
+          strokeOpacity="0.45"
         />
-        <polygon points="474,397 482,397 478,391" fill="#E29D86" />
+        <polygon points="474,397 482,397 478,391" fill="#E8A27A" />
       </g>
     </g>
   );

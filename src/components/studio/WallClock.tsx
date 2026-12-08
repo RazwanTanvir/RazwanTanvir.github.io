@@ -160,24 +160,37 @@ export function WallClock({ clock, onHover, onOpenTimeControls }: WallClockProps
         fill={lighting.shadowColor}
       />
 
-      {/* Mid-Century Walnut Outer Bezel */}
-      <circle
-        cx={CLOCK_CX}
-        cy={CLOCK_CY}
-        r="38"
-        fill="#8C5A3C"
-        stroke="#2B2523"
-        strokeWidth="2.2"
-      />
-      {/* Brushed Brass Inner Rim */}
-      <circle
-        cx={CLOCK_CX}
-        cy={CLOCK_CY}
-        r="32.5"
-        fill="#FBF7F1"
-        stroke="#D4A359"
-        strokeWidth="2.4"
-      />
+      {/* Mid-Century Turned 3D Walnut Bezel + Soft Shadow */}
+      <g filter="url(#soft-shadow-md)">
+        <circle
+          cx={CLOCK_CX}
+          cy={CLOCK_CY}
+          r="38.5"
+          fill="url(#mat-walnut-front)"
+          stroke="#4A2B18"
+          strokeWidth="1.3"
+          strokeOpacity="0.5"
+        />
+        {/* Brushed Metallic Brass Inner Rim */}
+        <circle
+          cx={CLOCK_CX}
+          cy={CLOCK_CY}
+          r="33"
+          fill="#FBF7F1"
+          stroke="url(#mat-gold-metallic)"
+          strokeWidth="3.2"
+        />
+        {/* Subtle recessed inner dial ring shadow */}
+        <circle
+          cx={CLOCK_CX}
+          cy={CLOCK_CY + 1}
+          r="30.8"
+          fill="none"
+          stroke="#2B2523"
+          strokeWidth="1.4"
+          strokeOpacity="0.1"
+        />
+      </g>
 
       {/* 12 Precision Hour Markers */}
       {Array.from({ length: 12 }, (_, idx) => {

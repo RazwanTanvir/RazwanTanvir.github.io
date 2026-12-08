@@ -8,6 +8,7 @@ import { ProjectShelvesZone } from './ProjectShelvesZone';
 import { RoomShell } from './RoomShell';
 import { SkillWardrobeZone } from './SkillWardrobeZone';
 import { StudioCharacter } from './StudioCharacter';
+import { StudioMaterials } from './StudioMaterials';
 import { SupportingFloorLife, SupportingWallProps } from './SupportingProps';
 import { SwivelChairBase, SwivelChairFrontOverlay } from './SwivelChair';
 import type { HoverHandler } from './types';
@@ -18,6 +19,7 @@ interface StudioCanvasProps {
   clock: StudioClockController;
   character: StudioCharacterController;
   activeFocus: CameraFocusId;
+  isReducedMotion: boolean;
   isWardrobeOpen: boolean;
   onToggleWardrobeOpen: () => void;
   onSelectFocus: (focus: CameraFocusId) => void;
@@ -37,6 +39,7 @@ export function StudioCanvas({
   clock,
   character,
   activeFocus,
+  isReducedMotion,
   isWardrobeOpen,
   onToggleWardrobeOpen,
   onSelectFocus,
@@ -45,7 +48,25 @@ export function StudioCanvas({
   onHover,
 }: StudioCanvasProps) {
   const { lighting, celestial, rainEnabled } = clock;
-  const showChairFront = false;
+  // When seated facing the 43" curved monitor, chair mid-backrest naturally frames his lower back;
+  // the moment he turns around toward the visitor, backrest sits cleanly behind him!
+  const showChairFront = character.isFacingMonitor;
+
+  const handleRoomBackgroundClick = (event: React.MouseEvent<SVGSVGElement>) => {
+    if (activeFocus !== 'full') return;
+    const target = event.target as Element | null;
+    if (target?.closest('[role="button"]')) return;
+
+    const svg = event.currentTarget;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+
+    const pt = svg.createSVGPoint();
+    pt.x = event.clientX;
+    pt.y = event.clientY;
+    const local = pt.matrixTransform(ctm.inverse());
+    character.followStudioPoint(local.x, local.y);
+  };
 
   return (
     <svg
@@ -54,7 +75,11 @@ export function StudioCanvas({
       className="block h-full w-full select-none"
       role="region"
       aria-label="Razwan's Interactive Home Studio Room"
+      onClick={handleRoomBackgroundClick}
     >
+      {/* SHARED SOFT-3D MATERIAL SHADERS & DEPTH FILTERS */}
+      <StudioMaterials />
+
       {/* LAYER 0: Exterior World Behind Window Aperture (0.2x Parallax) */}
       <g className="studio-layer-0">
         <WindowExterior lighting={lighting} celestial={celestial} rainEnabled={rainEnabled} />
@@ -120,7 +145,12 @@ export function StudioCanvas({
           slideOffset={character.chairSlideOffset}
           showBackrestBehind={!showChairFront}
         />
-        <StudioCharacter character={character} lighting={lighting} onHover={onHover} />
+        <StudioCharacter
+          character={character}
+          lighting={lighting}
+          isReducedMotion={isReducedMotion}
+          onHover={onHover}
+        />
         <SwivelChairFrontOverlay
           slideOffset={character.chairSlideOffset}
           visible={showChairFront}

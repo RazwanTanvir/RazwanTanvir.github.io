@@ -29,7 +29,7 @@ export const DEFAULT_CHARACTER_APPEARANCE: CharacterAppearance = {
   skinShadow: '#A97350',
   hairStyle: 'short-textured',
   hairColor: '#251F1E',
-  glasses: 'round',
+  glasses: 'none',
   glassesColor: '#2B2523',
   facialHair: 'trimmed-beard',
   defaultHoodieColor: '#6E8B6B', // Botanical Sage hoodie harmonizing with cream/walnut/terracotta/teal

@@ -97,6 +97,127 @@ export function RoomShell({ lighting }: RoomShellProps) {
       <line x1="230" y1="65" x2="230" y2="605" stroke="#2B2523" strokeWidth="1.6" strokeOpacity="0.22" />
       <line x1="1370" y1="65" x2="1370" y2="605" stroke="#2B2523" strokeWidth="1.6" strokeOpacity="0.22" />
 
+      {/* Architectural Wall Zone Signage (Helps Visitors Navigate Instantly Without Hovering) */}
+      <g id="studio-wall-zone-labels" pointerEvents="none" style={{ userSelect: 'none' }}>
+        {/* Left Wall: PROJECTS (Perspective-aligned to left angled wall slope) */}
+        <g transform="translate(114, 128) skewY(11)">
+          <rect
+            x="-58"
+            y="-17"
+            width="116"
+            height="24"
+            rx="6"
+            fill="#FBF7F1"
+            fillOpacity="0.82"
+            stroke="#8C5A3C"
+            strokeWidth="1.3"
+          />
+          <text
+            x="0"
+            y="-1"
+            textAnchor="middle"
+            fontSize="13.5"
+            fontWeight="700"
+            letterSpacing="2"
+            fontFamily="var(--font-display)"
+            fill="#2B2523"
+          >
+            PROJECTS
+          </text>
+        </g>
+
+        {/* Left Wall Lower: RESEARCH & NOTES above Bookshelf */}
+        <g transform="translate(102, 488) skewY(-7)">
+          <text
+            x="0"
+            y="0"
+            textAnchor="middle"
+            fontSize="9.5"
+            fontWeight="700"
+            letterSpacing="1.6"
+            fontFamily="var(--font-mono)"
+            fill="#6A412A"
+            opacity="0.88"
+          >
+            RESEARCH · NOTES
+          </text>
+        </g>
+
+        {/* Back Wall Left: STUDIO CLOCK below Analog Wall Clock */}
+        <text
+          x="605"
+          y="251"
+          textAnchor="middle"
+          fontSize="8.5"
+          fontWeight="700"
+          letterSpacing="1.3"
+          fontFamily="var(--font-mono)"
+          fill="#6A412A"
+          opacity="0.85"
+        >
+          DRAG CLOCK
+        </text>
+
+        {/* Back Wall Center: ACHIEVEMENTS & AWARDS above Gold Frames */}
+        <g>
+          <line x1="688" y1="92" x2="742" y2="92" stroke="#C79A6B" strokeWidth="1.6" strokeLinecap="round" />
+          <text
+            x="865"
+            y="96"
+            textAnchor="middle"
+            fontSize="13"
+            fontWeight="700"
+            letterSpacing="2.4"
+            fontFamily="var(--font-display)"
+            fill="#4A403C"
+          >
+            ACHIEVEMENTS &amp; AWARDS
+          </text>
+          <line x1="988" y1="92" x2="1042" y2="92" stroke="#C79A6B" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+
+        {/* Back Wall Right: CAREER TIMELINE above Whiteboard */}
+        <text
+          x="1221"
+          y="116"
+          textAnchor="middle"
+          fontSize="12.5"
+          fontWeight="700"
+          letterSpacing="2"
+          fontFamily="var(--font-display)"
+          fill="#4A403C"
+        >
+          CAREER TIMELINE
+        </text>
+
+        {/* Right Wall: SKILLS (Perspective-aligned above Mid-Century Wardrobe) */}
+        <g transform="translate(1472, 102) skewY(-12)">
+          <rect
+            x="-52"
+            y="-17"
+            width="104"
+            height="24"
+            rx="6"
+            fill="#FBF7F1"
+            fillOpacity="0.82"
+            stroke="#8C5A3C"
+            strokeWidth="1.3"
+          />
+          <text
+            x="0"
+            y="-1"
+            textAnchor="middle"
+            fontSize="13.5"
+            fontWeight="700"
+            letterSpacing="2.2"
+            fontFamily="var(--font-display)"
+            fill="#2B2523"
+          >
+            SKILLS
+          </text>
+        </g>
+      </g>
+
       {/* Hardwood Perspective Floor */}
       <polygon
         points="230,605 1370,605 1600,775 1600,900 0,900 0,775"

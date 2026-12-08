@@ -116,10 +116,10 @@ export function LightingOverlay({ lighting, celestial }: LightingOverlayProps) {
         </g>
       )}
 
-      {/* 5. Dual Monitor Cool-Cyan Screen Bounce Glow (Active at Dusk & Night) */}
+      {/* 5. 43" Curved Monitor Cool-Cyan Screen Bounce Glow (Active at Dusk & Night) */}
       {lighting.screenBounce > 0.04 && (
         <g style={{ mixBlendMode: 'screen' }} opacity={lighting.screenBounce}>
-          <ellipse cx="835" cy="495" rx="185" ry="72" fill="url(#monitor-bounce-grad)" />
+          <ellipse cx="800" cy="492" rx="220" ry="76" fill="url(#monitor-bounce-grad)" />
         </g>
       )}
 

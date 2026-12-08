@@ -94,7 +94,18 @@ export const ZONE_WAYPOINTS: Record<CameraFocusId | 'pet', CharacterWaypoint> = 
 };
 
 export function getInitialCharacterAction(isReducedMotion: boolean): CharacterAction {
-  return isReducedMotion ? 'seated-idle' : 'entering';
+  return isReducedMotion ? 'seated-idle' : 'typing';
+}
+
+/**
+ * Clamps any clicked SVG point inside the walkable studio floor/rug area
+ * so click-to-follow movement stays physically grounded and smooth.
+ */
+export function clampFloorFollowTarget(svgX: number, svgY: number): { x: number; y: number } {
+  const x = Math.round(Math.max(365, Math.min(1295, svgX)));
+  // Keep vertical position grounded nicely on the foreground floor/rug plane
+  const y = Math.round(Math.max(664, Math.min(718, svgY)));
+  return { x, y };
 }
 
 export function getWaypointForFocus(target: CameraFocusId | 'pet'): CharacterWaypoint {
@@ -198,15 +209,17 @@ export function getGazeTransform(gaze: GazeDirection): GazeTransform {
 }
 
 /**
- * Computes smooth proportional walking duration (ms) across studio X coordinates.
+ * Computes smooth proportional walking duration (ms) across studio coordinates.
  */
 export function computeWalkDurationMs(
   fromX: number,
   toX: number,
   isReducedMotion: boolean,
+  fromY = 0,
+  toY = 0,
 ): number {
   if (isReducedMotion) return 0;
-  const dist = Math.abs(toX - fromX);
-  if (dist < 16) return 0;
-  return Math.round(Math.min(1150, Math.max(460, dist * 1.65)));
+  const dist = Math.hypot(toX - fromX, toY - fromY);
+  if (dist < 14) return 0;
+  return Math.round(Math.min(1250, Math.max(520, dist * 1.75)));
 }

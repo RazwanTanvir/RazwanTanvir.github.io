@@ -12,10 +12,9 @@ interface ProjectShelvesZoneProps {
 }
 
 /**
- * Layer 1 — Left Perspective Wall Floating Walnut Project Shelves:
- * 3 staggered walnut shelves angled smoothly along the left wall plane,
- * holding 6 custom-crafted miniature artifacts corresponding to STUDIO_CONTENT.projects,
- * plus a trailing pothos vine & subtle nighttime under-shelf warm glow.
+ * Layer 1 — Sculpted Soft-3D Floating Walnut Project Shelves (Left Wall):
+ * - 3 thick beveled walnut shelves with top lit planes, warm front faces, shaded undersides & drop shadows
+ * - 6 custom-sculpted 3D miniature artifacts with metallic, blown-glass, ceramic & glowing finishes
  */
 export function ProjectShelvesZone({
   lighting,
@@ -48,32 +47,39 @@ export function ProjectShelvesZone({
         }
       }}
     >
-      {/* Subtle nighttime warm under-shelf accent LEDs */}
+      {/* Subtle nighttime warm under-shelf LED washes */}
       {lighting.isNightMood && (
-        <g opacity="0.28" pointerEvents="none">
-          <polygon points="28,218 206,240 206,262 28,242" fill="#F4B860" />
-          <polygon points="28,332 206,348 206,370 28,356" fill="#F4B860" />
-          <polygon points="28,446 206,456 206,476 28,468" fill="#F4B860" />
+        <g opacity="0.32" pointerEvents="none" filter="url(#shaft-soft-blur)">
+          <polygon points="28,220 208,242 208,266 28,246" fill="#F4B860" />
+          <polygon points="28,334 208,350 208,374 28,358" fill="#F4B860" />
+          <polygon points="28,448 208,458 208,482 28,472" fill="#F4B860" />
         </g>
       )}
 
       {/* ==================== SHELF 1 (TOP): DATA & HEALTHCARE ==================== */}
       <g id="shelf-tier-1">
-        {/* Iron mounting brackets */}
-        <path d="M56 218 V234 L72 220" fill="none" stroke="#3B3330" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M168 231 V246 L184 233" fill="none" stroke="#3B3330" strokeWidth="3.5" strokeLinecap="round" />
-        {/* Perspective walnut shelf plank */}
-        <polygon points="22,204 198,224 214,234 38,216" fill="#A67251" stroke="#2B2523" strokeWidth="1.6" />
-        <polygon points="22,204 38,216 214,234 214,244 38,226 22,214" fill="#7A4B30" stroke="#2B2523" strokeWidth="1.6" />
-        {/* Brass shelf category tag */}
-        <polygon points="34,218 70,222 70,231 34,227" fill="#D4A359" stroke="#2B2523" strokeWidth="1" />
-        <text x="52" y="227" textAnchor="middle" fontSize="6.5" fontWeight="700" fontFamily="var(--font-mono)" fill="#2B2523">
-          DATA
-        </text>
+        {/* Matte iron L-brackets */}
+        <path d="M56 220 V236 L72 222" fill="none" stroke="#362F2C" strokeWidth="3.6" strokeLinecap="round" />
+        <path d="M168 233 V248 L184 235" fill="none" stroke="#362F2C" strokeWidth="3.6" strokeLinecap="round" />
 
-        {/* Artifact 1: FHIR Synthetic Server (Mini Server Tower w/ Heartbeat LED) */}
+        {/* 3-Face Sculpted Floating Walnut Shelf */}
+        <g filter="url(#soft-shadow-md)">
+          <polygon points="22,204 198,224 214,234 38,216" fill="url(#mat-walnut-top)" />
+          <polygon points="38,216 214,234 214,245 38,227" fill="url(#mat-walnut-front)" />
+          <polygon points="22,204 38,216 38,227 22,215" fill="url(#mat-walnut-side)" />
+          {/* Crisp top edge specular bevel */}
+          <line x1="38" y1="216" x2="214" y2="234" stroke="#F6DEC2" strokeWidth="1.2" opacity="0.65" />
+          {/* Brushed brass category plaque */}
+          <polygon points="36,218 72,222 72,232 36,228" fill="url(#mat-gold-metallic)" stroke="#6B4716" strokeWidth="0.8" strokeOpacity="0.45" />
+          <text x="54" y="227.5" textAnchor="middle" fontSize="6.5" fontWeight="700" fontFamily="var(--font-mono)" fill="#2B2523">
+            DATA
+          </text>
+        </g>
+
+        {/* Artifact 1: 3D Isometric FHIR Synthetic Server Tower */}
         <g
           className="shelf-artifact"
+          filter="url(#soft-shadow-sm)"
           role="button"
           tabIndex={0}
           aria-label={`Project: ${byId['fhir-synthetic-server']?.title}`}
@@ -99,27 +105,37 @@ export function ProjectShelvesZone({
           }}
           onMouseLeave={() => onHover(null)}
         >
-          <polygon points="56,162 94,167 94,214 56,209" fill="#2E3840" stroke="#2B2523" strokeWidth="1.6" />
-          <polygon points="94,167 104,162 104,209 94,214" fill="#1E252B" stroke="#2B2523" strokeWidth="1.5" />
-          {/* Rack bays */}
-          <rect x="61" y="172" width="28" height="6" rx="1.5" fill="#1B2228" />
-          <rect x="61" y="182" width="28" height="6" rx="1.5" fill="#1B2228" />
-          <rect x="61" y="192" width="28" height="14" rx="2" fill="#172A2E" />
-          {/* Pulsing Teal Heartbeat / FHIR line */}
+          {/* Ground contact shadow on shelf */}
+          <ellipse cx="80" cy="214" rx="22" ry="4.5" fill="#221710" opacity="0.34" />
+          {/* Top lit aluminum plane */}
+          <polygon points="56,161 68,156 106,161 94,166" fill="#5D6B77" />
+          {/* Front brushed graphite face */}
+          <polygon points="56,161 94,166 94,214 56,209" fill="url(#mat-server-graphite)" />
+          {/* Right shaded side face */}
+          <polygon points="94,166 106,161 106,208 94,214" fill="#181E24" />
+          {/* Bevel rim highlight */}
+          <polyline points="56,161 94,166 94,214" fill="none" stroke="#99AAB8" strokeWidth="0.9" opacity="0.45" />
+          {/* Recessed drive bays */}
+          <rect x="61" y="171" width="28" height="6" rx="1.5" fill="#12171C" />
+          <rect x="61" y="180" width="28" height="6" rx="1.5" fill="#12171C" />
+          {/* Glowing Glass ECG Status Screen */}
+          <rect x="61" y="190" width="28" height="16" rx="2.5" fill="#11282C" stroke="#2FA4A4" strokeWidth="0.8" strokeOpacity="0.6" />
           <polyline
-            points="63,199 69,199 72,194 75,204 78,197 82,199 87,199"
+            points="63,198 69,198 72,193 75,203 78,196 82,198 87,198"
             fill="none"
             stroke="#5CC8D7"
-            strokeWidth="1.6"
+            strokeWidth="1.7"
+            filter="url(#glow-teal-soft)"
             className="anim-code-blink"
           />
-          <circle cx="84" cy="175" r="1.8" fill="#6E8B6B" />
-          <circle cx="84" cy="185" r="1.8" fill="#F4B860" />
+          <circle cx="84" cy="174" r="1.8" fill="#82D18F" />
+          <circle cx="84" cy="183" r="1.8" fill="#F4B860" />
         </g>
 
-        {/* Artifact 2: BlockchainForkTree (Branching Crystal Sculpture in Glass Cloche) */}
+        {/* Artifact 2: 3D Blown-Glass Cloche & Glowing BlockchainForkTree Sculpture */}
         <g
           className="shelf-artifact"
+          filter="url(#soft-shadow-sm)"
           role="button"
           tabIndex={0}
           aria-label={`Project: ${byId['forktree-repo-platform']?.title}`}
@@ -145,57 +161,74 @@ export function ProjectShelvesZone({
           }}
           onMouseLeave={() => onHover(null)}
         >
-          {/* Walnut cloche base */}
-          <ellipse cx="152" cy="221" rx="22" ry="5" fill="#6A412A" stroke="#2B2523" strokeWidth="1.4" />
-          {/* Branching Fork Tree Nodes inside */}
-          <g stroke="#1F7A7A" strokeWidth="2" strokeLinecap="round">
-            <line x1="152" y1="218" x2="152" y2="202" />
-            <line x1="152" y1="202" x2="142" y2="190" />
-            <line x1="152" y1="202" x2="162" y2="191" />
-            <line x1="142" y1="190" x2="139" y2="180" />
-            <line x1="162" y1="191" x2="165" y2="181" />
+          {/* Turned walnut plinth */}
+          <ellipse cx="152" cy="222" rx="23" ry="5.5" fill="#221710" opacity="0.32" />
+          <ellipse cx="152" cy="220" rx="22" ry="5.5" fill="url(#mat-walnut-front)" />
+          <ellipse cx="152" cy="217.5" rx="20" ry="4.5" fill="url(#mat-walnut-top)" />
+          {/* Glowing 3D branching crystal tree */}
+          <g stroke="#2FA4A4" strokeWidth="2.2" strokeLinecap="round" filter="url(#glow-teal-soft)">
+            <line x1="152" y1="216" x2="152" y2="201" />
+            <line x1="152" y1="201" x2="142" y2="189" />
+            <line x1="152" y1="201" x2="162" y2="190" />
+            <line x1="142" y1="189" x2="139" y2="179" />
+            <line x1="162" y1="190" x2="165" y2="180" />
           </g>
-          <circle cx="152" cy="202" r="3.5" fill="#F4B860" stroke="#2B2523" strokeWidth="1" />
-          <circle cx="142" cy="190" r="3" fill="#2FA4A4" stroke="#2B2523" strokeWidth="1" />
-          <circle cx="162" cy="191" r="3" fill="#2FA4A4" stroke="#2B2523" strokeWidth="1" />
-          <circle cx="139" cy="180" r="2.6" fill="#C86D51" />
-          <circle cx="165" cy="181" r="2.6" fill="#C86D51" />
-          {/* Glass Dome */}
+          <circle cx="152" cy="201" r="3.8" fill="url(#mat-gold-cylinder)" />
+          <circle cx="142" cy="189" r="3.2" fill="#5CC8D7" />
+          <circle cx="162" cy="190" r="3.2" fill="#5CC8D7" />
+          <circle cx="139" cy="179" r="2.8" fill="#E8967B" />
+          <circle cx="165" cy="180" r="2.8" fill="#E8967B" />
+          {/* Blown Glass Dome with Specular Highlight */}
           <path
-            d="M133 219 V192 C133 176 171 176 171 192 V219"
-            fill="#E8F6F8"
-            fillOpacity="0.28"
-            stroke="#2B2523"
-            strokeWidth="1.4"
+            d="M132 218 V190 C132 173 172 173 172 190 V218 Z"
+            fill="url(#mat-glass-dome)"
+            stroke="#FFFFFF"
+            strokeWidth="1"
+            strokeOpacity="0.55"
           />
-          <path d="M139 187 Q142 180 149 179" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
+          <path
+            d="M138 189 C139 180 144 177 150 176"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            opacity="0.78"
+          />
+          {/* Top glass finial knob */}
+          <circle cx="152" cy="174" r="3.2" fill="url(#mat-gold-metallic)" />
         </g>
 
-        {/* Trailing Pothos Vine Cascading from Top-Right Shelf Edge */}
-        <g className="anim-leaf-slow" pointerEvents="none">
-          <path d="M188 220 Q198 250 190 278 Q202 296 196 318" fill="none" stroke="#4E6B4C" strokeWidth="2.2" />
-          <ellipse cx="183" cy="236" rx="7" ry="4.5" transform="rotate(-25 183 236)" fill="#6E8B6B" stroke="#2B2523" strokeWidth="1" />
-          <ellipse cx="198" cy="252" rx="7.5" ry="4.5" transform="rotate(28 198 252)" fill="#7E9E7A" stroke="#2B2523" strokeWidth="1" />
-          <ellipse cx="184" cy="272" rx="6.5" ry="4" transform="rotate(-20 184 272)" fill="#6E8B6B" stroke="#2B2523" strokeWidth="1" />
-          <ellipse cx="198" cy="296" rx="6" ry="3.8" transform="rotate(22 198 296)" fill="#4E6B4C" stroke="#2B2523" strokeWidth="1" />
-          <ellipse cx="194" cy="318" rx="5" ry="3.5" transform="rotate(-15 194 318)" fill="#94B08E" stroke="#2B2523" strokeWidth="1" />
+        {/* Dimensional Trailing Pothos Vine */}
+        <g className="anim-leaf-slow" pointerEvents="none" filter="url(#soft-shadow-sm)">
+          <path d="M188 220 Q198 250 190 278 Q202 296 196 318" fill="none" stroke="#3F5A3D" strokeWidth="2.2" />
+          <ellipse cx="183" cy="236" rx="7.5" ry="4.8" transform="rotate(-25 183 236)" fill="url(#mat-leaf-3d)" />
+          <ellipse cx="198" cy="252" rx="8" ry="4.8" transform="rotate(28 198 252)" fill="url(#mat-leaf-3d)" />
+          <ellipse cx="184" cy="272" rx="7" ry="4.2" transform="rotate(-20 184 272)" fill="url(#mat-leaf-3d)" />
+          <ellipse cx="198" cy="296" rx="6.5" ry="4" transform="rotate(22 198 296)" fill="url(#mat-leaf-3d)" />
+          <ellipse cx="194" cy="318" rx="5.5" ry="3.5" transform="rotate(-15 194 318)" fill="url(#mat-leaf-3d)" />
         </g>
       </g>
 
       {/* ==================== SHELF 2 (MIDDLE): WEB & TOOLS ==================== */}
       <g id="shelf-tier-2">
-        <path d="M56 332 V348 L72 334" fill="none" stroke="#3B3330" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M168 342 V358 L184 344" fill="none" stroke="#3B3330" strokeWidth="3.5" strokeLinecap="round" />
-        <polygon points="22,318 198,334 214,344 38,330" fill="#A67251" stroke="#2B2523" strokeWidth="1.6" />
-        <polygon points="22,318 38,330 214,344 214,354 38,340 22,328" fill="#7A4B30" stroke="#2B2523" strokeWidth="1.6" />
-        <polygon points="34,332 68,335 68,344 34,341" fill="#D4A359" stroke="#2B2523" strokeWidth="1" />
-        <text x="51" y="340.5" textAnchor="middle" fontSize="6.5" fontWeight="700" fontFamily="var(--font-mono)" fill="#2B2523">
-          WEB
-        </text>
+        <path d="M56 334 V350 L72 336" fill="none" stroke="#362F2C" strokeWidth="3.6" strokeLinecap="round" />
+        <path d="M168 344 V360 L184 346" fill="none" stroke="#362F2C" strokeWidth="3.6" strokeLinecap="round" />
 
-        {/* Artifact 3: U.S. Visa Alert Engine (Folded Broadsheet Dispatch + Brass Alert Bell) */}
+        <g filter="url(#soft-shadow-md)">
+          <polygon points="22,318 198,334 214,344 38,330" fill="url(#mat-walnut-top)" />
+          <polygon points="38,330 214,344 214,355 38,341" fill="url(#mat-walnut-front)" />
+          <polygon points="22,318 38,330 38,341 22,329" fill="url(#mat-walnut-side)" />
+          <line x1="38" y1="330" x2="214" y2="344" stroke="#F6DEC2" strokeWidth="1.2" opacity="0.65" />
+          <polygon points="36,332 70,335 70,345 36,342" fill="url(#mat-gold-metallic)" stroke="#6B4716" strokeWidth="0.8" strokeOpacity="0.45" />
+          <text x="53" y="341" textAnchor="middle" fontSize="6.5" fontWeight="700" fontFamily="var(--font-mono)" fill="#2B2523">
+            WEB
+          </text>
+        </g>
+
+        {/* Artifact 3: 3D Curled Broadsheet Dispatch + Gleaming Brass Desk Bell */}
         <g
           className="shelf-artifact"
+          filter="url(#soft-shadow-sm)"
           role="button"
           tabIndex={0}
           aria-label={`Project: ${byId['visa-bulletin-tracker']?.title}`}
@@ -221,25 +254,26 @@ export function ProjectShelvesZone({
           }}
           onMouseLeave={() => onHover(null)}
         >
-          {/* Folded news dispatch */}
-          <polygon points="48,284 86,288 86,325 48,321" fill="#FBF7F1" stroke="#2B2523" strokeWidth="1.5" />
-          <rect x="54" y="292" width="26" height="5" rx="1" fill="#1F7A7A" />
-          <line x1="54" y1="302" x2="78" y2="304" stroke="#8C5A3C" strokeWidth="1.6" />
-          <line x1="54" y1="308" x2="76" y2="310" stroke="#8C5A3C" strokeWidth="1.6" />
-          <line x1="54" y1="314" x2="70" y2="315" stroke="#8C5A3C" strokeWidth="1.6" />
-          {/* Tiny Brass Alert Bell beside dispatch */}
-          <path
-            d="M90 326 C90 314 106 314 106 326 Z"
-            fill="#F4B860"
-            stroke="#2B2523"
-            strokeWidth="1.4"
-          />
-          <circle cx="98" cy="314" r="2.2" fill="#C86D51" stroke="#2B2523" strokeWidth="1" />
+          {/* Folded 3D Broadsheet */}
+          <polygon points="48,283 85,287 90,284 53,280" fill="#E8DCCB" />
+          <polygon points="48,283 85,287 85,325 48,321" fill="#FFFDF9" stroke="#C9B8A3" strokeWidth="0.9" />
+          <polygon points="85,287 90,284 90,322 85,325" fill="#DDD0BF" />
+          <rect x="54" y="291" width="25" height="5.5" rx="1.2" fill="url(#mat-teal-gloss)" />
+          <line x1="54" y1="302" x2="78" y2="304" stroke="#8C5A3C" strokeWidth="1.5" opacity="0.7" />
+          <line x1="54" y1="308" x2="76" y2="310" stroke="#8C5A3C" strokeWidth="1.5" opacity="0.6" />
+          <line x1="54" y1="314" x2="70" y2="315" stroke="#8C5A3C" strokeWidth="1.5" opacity="0.5" />
+
+          {/* Spun 3D Metallic Brass Service Bell */}
+          <ellipse cx="101" cy="328" rx="11.5" ry="3.2" fill="#3B2316" />
+          <path d="M91 327 C91 312 111 312 111 327 Z" fill="url(#mat-gold-cylinder)" />
+          <path d="M96 318 Q99 314 102 317" fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" opacity="0.85" />
+          <circle cx="101" cy="313" r="2.6" fill="url(#mat-gold-metallic)" />
         </g>
 
-        {/* Artifact 4: Tour Map Playback (Brass-Cradled Mini Globe + Terracotta Route Pin) */}
+        {/* Artifact 4: 3D Spherical Brass-Cradled Globe (Tour Map Playback) */}
         <g
           className="shelf-artifact"
+          filter="url(#soft-shadow-sm)"
           role="button"
           tabIndex={0}
           aria-label={`Project: ${byId['tour-map-app']?.title}`}
@@ -265,35 +299,44 @@ export function ProjectShelvesZone({
           }}
           onMouseLeave={() => onHover(null)}
         >
-          {/* Brass stand & meridian arc */}
-          <ellipse cx="148" cy="332" rx="14" ry="4" fill="#D4A359" stroke="#2B2523" strokeWidth="1.3" />
-          <line x1="148" y1="322" x2="148" y2="331" stroke="#D4A359" strokeWidth="3.5" />
-          <path d="M134 290 A 21 21 0 1 0 164 316" fill="none" stroke="#D4A359" strokeWidth="2.6" />
-          {/* Globe sphere */}
-          <circle cx="148" cy="303" r="17" fill="#5CA8B0" stroke="#2B2523" strokeWidth="1.5" />
-          {/* Landmasses */}
-          <path d="M137 296 Q144 292 149 298 Q154 303 146 310 Q138 308 137 296 Z" fill="#94B08E" />
-          <path d="M153 295 Q160 296 161 304 Q156 306 153 295 Z" fill="#94B08E" />
-          {/* Route arc + glowing terracotta pin */}
-          <path d="M140 301 Q148 293 156 301" fill="none" stroke="#FBF7F1" strokeWidth="1.4" strokeDasharray="2 2" />
-          <circle cx="156" cy="300" r="3" fill="#C86D51" stroke="#FBF7F1" strokeWidth="1" />
+          <ellipse cx="150" cy="334" rx="15" ry="4" fill="#221710" opacity="0.3" />
+          {/* Turned brushed-brass stand & meridian ring */}
+          <ellipse cx="150" cy="332" rx="14" ry="4" fill="url(#mat-gold-cylinder)" />
+          <line x1="150" y1="321" x2="150" y2="331" stroke="url(#mat-gold-cylinder)" strokeWidth="3.8" />
+          <path d="M135 289 A 22 22 0 1 0 166 316" fill="none" stroke="url(#mat-gold-metallic)" strokeWidth="3" strokeLinecap="round" />
+          {/* 3D Radial-Shaded Globe Sphere */}
+          <circle cx="150" cy="303" r="17.5" fill="url(#mat-globe-sphere)" />
+          {/* Sculpted Landmasses */}
+          <path d="M138 296 Q146 291 151 298 Q156 303 148 311 Q139 309 138 296 Z" fill="#8FB08A" opacity="0.92" />
+          <path d="M155 294 Q163 296 164 305 Q158 307 155 294 Z" fill="#7D9E78" opacity="0.9" />
+          {/* Glossy sphere highlight dot */}
+          <ellipse cx="143" cy="294" rx="4.5" ry="2.6" transform="rotate(-32 143 294)" fill="#FFFFFF" opacity="0.45" />
+          {/* Animated route line + glowing 3D pin */}
+          <path d="M141 301 Q150 292 158 301" fill="none" stroke="#FFF8EB" strokeWidth="1.4" strokeDasharray="2 2" />
+          <circle cx="158" cy="300" r="3.2" fill="#E87A5D" stroke="#FFF8EB" strokeWidth="1" />
         </g>
       </g>
 
       {/* ==================== SHELF 3 (BOTTOM): GAMES & RESEARCH ==================== */}
       <g id="shelf-tier-3">
-        <path d="M56 446 V462 L72 448" fill="none" stroke="#3B3330" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M168 453 V469 L184 455" fill="none" stroke="#3B3330" strokeWidth="3.5" strokeLinecap="round" />
-        <polygon points="22,432 198,443 214,453 38,444" fill="#A67251" stroke="#2B2523" strokeWidth="1.6" />
-        <polygon points="22,432 38,444 214,453 214,463 38,454 22,442" fill="#7A4B30" stroke="#2B2523" strokeWidth="1.6" />
-        <polygon points="34,446 70,448 70,457 34,455" fill="#D4A359" stroke="#2B2523" strokeWidth="1" />
-        <text x="52" y="454.5" textAnchor="middle" fontSize="6.5" fontWeight="700" fontFamily="var(--font-mono)" fill="#2B2523">
-          PLAY
-        </text>
+        <path d="M56 448 V464 L72 450" fill="none" stroke="#362F2C" strokeWidth="3.6" strokeLinecap="round" />
+        <path d="M168 455 V471 L184 457" fill="none" stroke="#362F2C" strokeWidth="3.6" strokeLinecap="round" />
 
-        {/* Artifact 5: Inkposter (Mini Tabletop Canvas Easel + Ink Bottle) */}
+        <g filter="url(#soft-shadow-md)">
+          <polygon points="22,432 198,443 214,453 38,444" fill="url(#mat-walnut-top)" />
+          <polygon points="38,444 214,453 214,464 38,455" fill="url(#mat-walnut-front)" />
+          <polygon points="22,432 38,444 38,455 22,443" fill="url(#mat-walnut-side)" />
+          <line x1="38" y1="444" x2="214" y2="453" stroke="#F6DEC2" strokeWidth="1.2" opacity="0.65" />
+          <polygon points="36,446 72,448 72,458 36,456" fill="url(#mat-gold-metallic)" stroke="#6B4716" strokeWidth="0.8" strokeOpacity="0.45" />
+          <text x="54" y="455" textAnchor="middle" fontSize="6.5" fontWeight="700" fontFamily="var(--font-mono)" fill="#2B2523">
+            PLAY
+          </text>
+        </g>
+
+        {/* Artifact 5: 3D Oak Tabletop Easel + Thick Stretched Canvas + Glossy Inkwell */}
         <g
           className="shelf-artifact"
+          filter="url(#soft-shadow-sm)"
           role="button"
           tabIndex={0}
           aria-label={`Project: ${byId['inkposter-game']?.title}`}
@@ -319,22 +362,26 @@ export function ProjectShelvesZone({
           }}
           onMouseLeave={() => onHover(null)}
         >
-          {/* Wooden easel legs */}
-          <line x1="60" y1="436" x2="72" y2="392" stroke="#8C5A3C" strokeWidth="3" strokeLinecap="round" />
-          <line x1="88" y1="438" x2="76" y2="392" stroke="#8C5A3C" strokeWidth="3" strokeLinecap="round" />
-          {/* Canvas */}
-          <rect x="55" y="396" width="36" height="30" rx="2" fill="#FBF7F1" stroke="#2B2523" strokeWidth="1.6" />
-          {/* Playful brush strokes on mini canvas */}
-          <path d="M62 414 Q69 402 76 413 T85 408" fill="none" stroke="#1F7A7A" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M65 419 Q73 414 81 420" fill="none" stroke="#C86D51" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Tiny Ink Bottle */}
-          <rect x="96" y="424" width="14" height="14" rx="3" fill="#2B2523" stroke="#1A1615" strokeWidth="1.2" />
-          <rect x="99" y="420" width="8" height="4" rx="1" fill="#1F7A7A" />
+          {/* Rear support strut */}
+          <line x1="74" y1="394" x2="82" y2="436" stroke="#6A412A" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Front oak A-frame legs */}
+          <line x1="60" y1="437" x2="72" y2="391" stroke="url(#mat-oak-frame)" strokeWidth="3.4" strokeLinecap="round" />
+          <line x1="88" y1="439" x2="76" y2="391" stroke="url(#mat-oak-frame)" strokeWidth="3.4" strokeLinecap="round" />
+          {/* Thick 3D Gallery Canvas (front + right depth lip) */}
+          <polygon points="90,396 95,394 95,424 90,426" fill="#DDD0BF" />
+          <rect x="54" y="396" width="36" height="30" rx="2" fill="#FFFDF9" stroke="#C9B8A3" strokeWidth="1" />
+          <path d="M61 414 Q69 401 76 413 T85 408" fill="none" stroke="#1F7A7A" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M64 419 Q73 414 81 420" fill="none" stroke="#C86D51" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Glossy 3D Glass Inkwell */}
+          <rect x="97" y="424" width="14" height="15" rx="3.5" fill="url(#mat-brushed-metal)" />
+          <rect x="100" y="427" width="3" height="8" rx="1.5" fill="#FFFFFF" opacity="0.28" />
+          <rect x="99.5" y="420" width="9" height="4.5" rx="1.5" fill="url(#mat-teal-gloss)" />
         </g>
 
-        {/* Artifact 6: QUBIC 3D (Glowing Translucent Isometric 3x3x3 Cube) */}
+        {/* Artifact 6: Translucent Beveled 3D Glass QUBIC 3x3x3 Cube */}
         <g
           className="shelf-artifact"
+          filter="url(#soft-shadow-sm)"
           role="button"
           tabIndex={0}
           aria-label={`Project: ${byId['3d-tic-tac-toe']?.title}`}
@@ -360,16 +407,18 @@ export function ProjectShelvesZone({
           }}
           onMouseLeave={() => onHover(null)}
         >
-          {/* Pedestal */}
-          <polygon points="136,440 168,442 172,447 132,445" fill="#4A403C" stroke="#2B2523" strokeWidth="1.2" />
-          {/* Isometric Cube */}
-          <polygon points="152,398 172,408 152,418 132,408" fill="#5CC8D7" fillOpacity="0.48" stroke="#2B2523" strokeWidth="1.5" />
-          <polygon points="132,408 152,418 152,440 132,430" fill="#1F7A7A" fillOpacity="0.56" stroke="#2B2523" strokeWidth="1.5" />
-          <polygon points="172,408 152,418 152,440 172,430" fill="#2FA4A4" fillOpacity="0.45" stroke="#2B2523" strokeWidth="1.5" />
-          {/* Internal 3x3x3 grid pips */}
-          <circle cx="152" cy="408" r="2.2" fill="#F4B860" />
-          <circle cx="143" cy="422" r="2.2" fill="#C86D51" />
-          <circle cx="161" cy="424" r="2.2" fill="#FBF7F1" />
+          {/* Matte pedestal */}
+          <polygon points="134,441 170,443 175,448 130,446" fill="url(#mat-brushed-metal)" />
+          {/* Translucent 3D Beveled Cube Faces */}
+          <polygon points="152,396 174,407 152,418 130,407" fill="url(#mat-cube-top)" stroke="#FFFFFF" strokeWidth="0.9" strokeOpacity="0.65" />
+          <polygon points="130,407 152,418 152,442 130,431" fill="url(#mat-cube-left)" stroke="#B8F0F6" strokeWidth="0.8" strokeOpacity="0.5" />
+          <polygon points="174,407 152,418 152,442 174,431" fill="url(#mat-cube-right)" stroke="#FFFFFF" strokeWidth="0.8" strokeOpacity="0.55" />
+          {/* Crisp 3D crystal inner spheres */}
+          <circle cx="152" cy="407" r="2.8" fill="url(#mat-gold-cylinder)" />
+          <circle cx="142" cy="422" r="2.6" fill="#E87A5D" />
+          <circle cx="162" cy="424" r="2.6" fill="#FFFDF9" />
+          {/* Specular corner glint */}
+          <line x1="152" y1="418" x2="152" y2="440" stroke="#FFFFFF" strokeWidth="1.2" opacity="0.55" />
         </g>
       </g>
     </g>

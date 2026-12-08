@@ -8,7 +8,7 @@ import {
 } from '../data/characterProfile';
 import type { CameraFocusId } from '../engine/cameraPresets';
 import {
-  ENTRANCE_START_WAYPOINT,
+  clampFloorFollowTarget,
   computeWalkDurationMs,
   getEmoteForAction,
   getHeadphonesMode,
@@ -39,7 +39,7 @@ export interface StudioCharacterController {
   action: CharacterAction;
   walkDurationMs: number;
   isSeated: boolean;
-  isCarryingBox: boolean;
+  isFacingMonitor: boolean;
   isMugInHand: boolean;
   chairSlideOffset: number;
   headphonesMode: HeadphonesMode;
@@ -49,6 +49,7 @@ export interface StudioCharacterController {
   equippedOutfit: WardrobeOutfitId;
   equippedHat: WardrobeHatId;
   tryOnTick: number;
+  followStudioPoint: (svgX: number, svgY: number) => void;
   triggerPetInteraction: () => void;
   tryOnOutfit: (outfitId: WardrobeOutfitId) => void;
   tryOnHat: (hatId: WardrobeHatId) => void;
@@ -56,7 +57,8 @@ export interface StudioCharacterController {
   waveHello: () => void;
 }
 
-const WELCOME_SPEECH = "Hi, I'm Razwan. Welcome to my workspace. Look around.";
+const WELCOME_SPEECH = "Hi, I'm Razwan. Click anywhere & I'll turn around to show you!";
+const TURN_PREP_MS = 280;
 
 export function useStudioCharacter({
   activeFocus,
@@ -64,19 +66,19 @@ export function useStudioCharacter({
   hoverTitle,
   isReducedMotion,
 }: UseStudioCharacterOptions): StudioCharacterController {
+  const deskHome = getWaypointForFocus('full');
+
   const [action, setAction] = useState<CharacterAction>(() =>
     getInitialCharacterAction(isReducedMotion),
   );
-  const [position, setPosition] = useState<{ x: number; y: number }>(() =>
-    isReducedMotion
-      ? { x: getWaypointForFocus('full').x, y: getWaypointForFocus('full').y }
-      : { x: ENTRANCE_START_WAYPOINT.x, y: ENTRANCE_START_WAYPOINT.y },
-  );
-  const [facing, setFacing] = useState<CharacterFacing>(() =>
-    isReducedMotion ? 'work' : 'left',
-  );
+  const [position, setPosition] = useState<{ x: number; y: number }>({
+    x: deskHome.x,
+    y: deskHome.y,
+  });
+  const [facing, setFacing] = useState<CharacterFacing>('work');
+  const [isSeated, setIsSeated] = useState<boolean>(true);
   const [walkDurationMs, setWalkDurationMs] = useState<number>(0);
-  const [speechBubble, setSpeechBubble] = useState<string | null>(null);
+  const [speechBubble, setSpeechBubble] = useState<string | null>(WELCOME_SPEECH);
   const [equippedOutfit, setEquippedOutfit] = useState<WardrobeOutfitId>('default');
   const [equippedHat, setEquippedHat] = useState<WardrobeHatId>('none');
   const [tryOnTick, setTryOnTick] = useState<number>(0);
@@ -84,7 +86,13 @@ export function useStudioCharacter({
 
   const posRef = useRef(position);
   posRef.current = position;
-  const hasCompletedEntranceRef = useRef(isReducedMotion);
+  const facingRef = useRef(facing);
+  facingRef.current = facing;
+  const isSeatedRef = useRef(isSeated);
+  isSeatedRef.current = isSeated;
+  const isFirstMountRef = useRef(true);
+
+  const turnTimerRef = useRef<number | null>(null);
   const locomotionTimerRef = useRef<number | null>(null);
   const speechTimerRef = useRef<number | null>(null);
   const petTimerRef = useRef<number | null>(null);
@@ -96,6 +104,12 @@ export function useStudioCharacter({
     }
   };
 
+  const clearMotionTimers = useCallback(() => {
+    clearTimer(turnTimerRef);
+    clearTimer(locomotionTimerRef);
+    clearTimer(petTimerRef);
+  }, []);
+
   const showTemporarySpeech = useCallback((text: string | null, durationMs = 4200) => {
     clearTimer(speechTimerRef);
     setSpeechBubble(text);
@@ -106,97 +120,128 @@ export function useStudioCharacter({
     }
   }, []);
 
-  // 1. Page-load entrance sequence: carry box from studio door -> settle into desk chair
+  // Auto-fade initial welcome bubble after 4.6s
   useEffect(() => {
-    if (hasCompletedEntranceRef.current) return;
+    speechTimerRef.current = window.setTimeout(() => {
+      setSpeechBubble((curr) => (curr === WELCOME_SPEECH ? null : curr));
+    }, 4600);
+    return () => clearTimer(speechTimerRef);
+  }, []);
 
-    const desk = getWaypointForFocus('full');
-    const startFrame = window.requestAnimationFrame(() => {
-      setWalkDurationMs(1550);
-      setPosition({ x: desk.x, y: desk.y });
-      setFacing('left');
-    });
+  /**
+   * Smooth 2-stage movement helper:
+   * If currently facing the monitor ('work'), first turns smoothly toward the visitor ('front')
+   * for a crisp beat (220ms) before standing and gliding to the target waypoint.
+   */
+  const moveSmoothlyTo = useCallback(
+    (
+      targetX: number,
+      targetY: number,
+      arrivalFacing: CharacterFacing,
+      arrivalAction: CharacterAction,
+      seatOnArrival: boolean,
+      onArrived?: () => void,
+    ) => {
+      clearMotionTimers();
 
-    const arriveTimer = window.setTimeout(() => {
-      hasCompletedEntranceRef.current = true;
-      setWalkDurationMs(0);
-      setFacing('work');
-      setAction('typing');
-      showTemporarySpeech(WELCOME_SPEECH, 4600);
-    }, 1620);
+      const beginWalk = () => {
+        const current = posRef.current;
+        const duration = computeWalkDurationMs(
+          current.x,
+          targetX,
+          isReducedMotion,
+          current.y,
+          targetY,
+        );
 
-    return () => {
-      window.cancelAnimationFrame(startFrame);
-      window.clearTimeout(arriveTimer);
-    };
-  }, [showTemporarySpeech]);
+        if (duration > 0) {
+          setIsSeated(false);
+          setAction('walking');
+          setFacing(targetX < current.x ? 'left' : 'right');
+          setWalkDurationMs(duration);
+          setPosition({ x: targetX, y: targetY });
 
-  // 2. Zone locomotion whenever activeFocus changes
+          locomotionTimerRef.current = window.setTimeout(() => {
+            setWalkDurationMs(0);
+            setIsSeated(seatOnArrival);
+            setFacing(arrivalFacing);
+            setAction(arrivalAction);
+            onArrived?.();
+          }, duration);
+        } else {
+          setWalkDurationMs(0);
+          setIsSeated(seatOnArrival);
+          setPosition({ x: targetX, y: targetY });
+          setFacing(arrivalFacing);
+          setAction(arrivalAction);
+          onArrived?.();
+        }
+      };
+
+      const needsTurnBackFirst =
+        !isReducedMotion && isSeatedRef.current && facingRef.current === 'work' && !seatOnArrival;
+
+      if (needsTurnBackFirst) {
+        // Smooth swivel back toward visitor before standing up to follow!
+        setFacing('front');
+        setAction('seated-idle');
+        turnTimerRef.current = window.setTimeout(beginWalk, TURN_PREP_MS);
+      } else {
+        beginWalk();
+      }
+    },
+    [clearMotionTimers, isReducedMotion],
+  );
+
+  // 1. Zone locomotion whenever activeFocus changes
   useEffect(() => {
-    // Allow immediate arrival if user clicks a zone during entrance
-    if (!hasCompletedEntranceRef.current && activeFocus === 'full') return;
-    hasCompletedEntranceRef.current = true;
-
-    clearTimer(locomotionTimerRef);
-    clearTimer(petTimerRef);
+    if (isFirstMountRef.current) {
+      isFirstMountRef.current = false;
+      return;
+    }
 
     const target = getWaypointForFocus(activeFocus);
-    const currentX = posRef.current.x;
-    const duration = computeWalkDurationMs(currentX, target.x, isReducedMotion);
+    const seatOnArrival = activeFocus === 'full' || activeFocus === 'desk';
+    const arrivalAction: CharacterAction =
+      activeFocus === 'full'
+        ? isReducedMotion
+          ? 'seated-idle'
+          : 'typing'
+        : 'presenting';
 
-    if (duration > 0) {
-      setAction('walking');
-      setFacing(target.x < currentX ? 'left' : 'right');
-      setWalkDurationMs(duration);
-      setPosition({ x: target.x, y: target.y });
-
-      locomotionTimerRef.current = window.setTimeout(() => {
-        setWalkDurationMs(0);
-        setFacing(target.facing);
-        setAction(activeFocus === 'full' ? 'typing' : 'presenting');
-        if (target.speech) {
-          showTemporarySpeech(target.speech, activeFocus === 'contact' ? 0 : 4200);
-        } else {
-          showTemporarySpeech(null);
-        }
-      }, duration);
-    } else {
-      setWalkDurationMs(0);
-      setPosition({ x: target.x, y: target.y });
-      setFacing(target.facing);
-      setAction(activeFocus === 'full' ? 'typing' : 'presenting');
+    moveSmoothlyTo(target.x, target.y, target.facing, arrivalAction, seatOnArrival, () => {
       if (target.speech) {
-        showTemporarySpeech(target.speech, activeFocus === 'contact' ? 0 : 4200);
+        showTemporarySpeech(target.speech, activeFocus === 'contact' ? 0 : 4000);
       } else if (activeFocus === 'full') {
         showTemporarySpeech(null);
       }
-    }
+    });
+  }, [activeFocus, isReducedMotion, moveSmoothlyTo, showTemporarySpeech]);
 
-    return () => clearTimer(locomotionTimerRef);
-  }, [activeFocus, isReducedMotion, showTemporarySpeech]);
+  // 2. Click-anywhere-in-room: character turns back from monitor & smoothly walks to follow!
+  const followStudioPoint = useCallback(
+    (svgX: number, svgY: number) => {
+      const clamped = clampFloorFollowTarget(svgX, svgY);
+      showTemporarySpeech(null);
+      moveSmoothlyTo(clamped.x, clamped.y, 'front', 'presenting', false);
+    },
+    [moveSmoothlyTo, showTemporarySpeech],
+  );
 
-  // 3. Clock-aware seated idle loop while at Desk in full room view
+  // 3. Clock-aware seated idle loop while working at the 43" curved monitor
   useEffect(() => {
-    if (isReducedMotion || activeFocus !== 'full') return;
-    if (
-      action === 'entering' ||
-      action === 'walking' ||
-      action === 'petting' ||
-      action === 'try-on'
-    ) {
-      return;
-    }
+    if (isReducedMotion || activeFocus !== 'full' || !isSeated || facing !== 'work') return;
+    if (action === 'walking' || action === 'petting' || action === 'try-on') return;
 
     const cycleMs = action === 'coffee-sip' ? 3200 : action === 'stretching' ? 3000 : 5400;
     const timer = window.setTimeout(() => {
       const nextStep = idleStep + 1;
       setIdleStep(nextStep);
-      setFacing('work');
       setAction(pickClockAwareIdleAction(phaseId, nextStep));
     }, cycleMs);
 
     return () => window.clearTimeout(timer);
-  }, [action, activeFocus, idleStep, isReducedMotion, phaseId]);
+  }, [action, activeFocus, facing, idleStep, isReducedMotion, isSeated, phaseId]);
 
   // 4. Extended 45-second idle wave nudge when visitor hasn't interacted
   useEffect(() => {
@@ -208,14 +253,11 @@ export function useStudioCharacter({
       idleTimer = window.setTimeout(() => {
         setFacing('front');
         setAction('extended-wave');
-        showTemporarySpeech('Still exploring? Try dragging the wall clock!', 5000);
+        showTemporarySpeech('Still exploring? Click anywhere or drag the clock!', 5000);
       }, 45_000);
     };
 
-    const onActivity = () => {
-      armTimer();
-    };
-
+    const onActivity = () => armTimer();
     armTimer();
     window.addEventListener('pointerdown', onActivity, { passive: true });
     window.addEventListener('keydown', onActivity, { passive: true });
@@ -226,79 +268,52 @@ export function useStudioCharacter({
     };
   }, [activeFocus, isReducedMotion, showTemporarySpeech]);
 
-  // 5. Pet Companion Interaction: walk over, crouch/pet, then return to desk if in full view
+  // 5. Pet Companion Interaction: turn back, walk smoothly over to pet, then return cleanly
   const triggerPetInteraction = useCallback(() => {
-    hasCompletedEntranceRef.current = true;
-    clearTimer(locomotionTimerRef);
-    clearTimer(petTimerRef);
-
     const petSpot = getWaypointForFocus('pet');
-    const duration = computeWalkDurationMs(posRef.current.x, petSpot.x, isReducedMotion);
-
-    const startPetting = () => {
-      setWalkDurationMs(0);
-      setFacing('right');
-      setAction('petting');
+    moveSmoothlyTo(petSpot.x, petSpot.y, 'right', 'petting', false, () => {
       showTemporarySpeech('Good kitty!', 2000);
-
       petTimerRef.current = window.setTimeout(() => {
         if (activeFocus === 'full') {
           const home = getWaypointForFocus('full');
-          const backDuration = computeWalkDurationMs(petSpot.x, home.x, isReducedMotion);
-          if (backDuration > 0) {
-            setAction('walking');
-            setFacing('left');
-            setWalkDurationMs(backDuration);
-            setPosition({ x: home.x, y: home.y });
-            locomotionTimerRef.current = window.setTimeout(() => {
-              setWalkDurationMs(0);
-              setFacing('work');
-              setAction('typing');
-            }, backDuration);
-          } else {
-            setPosition({ x: home.x, y: home.y });
-            setFacing('work');
-            setAction('typing');
-          }
+          moveSmoothlyTo(
+            home.x,
+            home.y,
+            'work',
+            isReducedMotion ? 'seated-idle' : 'typing',
+            true,
+          );
         } else {
+          setFacing('front');
           setAction('presenting');
         }
       }, 1750);
-    };
-
-    if (duration > 0) {
-      setAction('walking');
-      setFacing(petSpot.x < posRef.current.x ? 'left' : 'right');
-      setWalkDurationMs(duration);
-      setPosition({ x: petSpot.x, y: petSpot.y });
-      locomotionTimerRef.current = window.setTimeout(startPetting, duration);
-    } else {
-      setPosition({ x: petSpot.x, y: petSpot.y });
-      startPetting();
-    }
-  }, [activeFocus, isReducedMotion, showTemporarySpeech]);
+    });
+  }, [activeFocus, isReducedMotion, moveSmoothlyTo, showTemporarySpeech]);
 
   // 6. Wardrobe Outfit & Hat Try-On
   const tryOnOutfit = useCallback(
     (outfitId: WardrobeOutfitId) => {
       setEquippedOutfit(outfitId);
       setTryOnTick((t) => t + 1);
+      setFacing('front');
       setAction('try-on');
       const outfit = WARDROBE_OUTFITS[outfitId];
       showTemporarySpeech(`Trying on: ${outfit.label}!`, 2800);
 
       clearTimer(locomotionTimerRef);
       locomotionTimerRef.current = window.setTimeout(() => {
-        setAction(activeFocus === 'full' ? 'typing' : 'presenting');
+        setAction(isSeatedRef.current ? 'seated-idle' : 'presenting');
       }, 650);
     },
-    [activeFocus, showTemporarySpeech],
+    [showTemporarySpeech],
   );
 
   const tryOnHat = useCallback(
     (hatId: WardrobeHatId) => {
       setEquippedHat((prev) => (prev === hatId ? 'none' : hatId));
       setTryOnTick((t) => t + 1);
+      setFacing('front');
       setAction('try-on');
       showTemporarySpeech(
         hatId === 'ms-cs-baylor' ? 'M.S. CS — Baylor University!' : 'Hat stowed away.',
@@ -307,10 +322,10 @@ export function useStudioCharacter({
 
       clearTimer(locomotionTimerRef);
       locomotionTimerRef.current = window.setTimeout(() => {
-        setAction(activeFocus === 'full' ? 'typing' : 'presenting');
+        setAction(isSeatedRef.current ? 'seated-idle' : 'presenting');
       }, 650);
     },
-    [activeFocus, showTemporarySpeech],
+    [showTemporarySpeech],
   );
 
   const resetOutfit = useCallback(() => {
@@ -320,45 +335,37 @@ export function useStudioCharacter({
     showTemporarySpeech('Back to the comfy studio hoodie.', 2400);
   }, [showTemporarySpeech]);
 
+  // Clicking directly on the character makes him smoothly swivel around & wave!
   const waveHello = useCallback(() => {
-    hasCompletedEntranceRef.current = true;
+    clearMotionTimers();
     setFacing('front');
     setAction('extended-wave');
-    showTemporarySpeech("Hey there! Click any zone or drag the clock.", 3600);
+    showTemporarySpeech('Hey there! Click anywhere in the room and I will follow.', 3800);
 
-    clearTimer(locomotionTimerRef);
     locomotionTimerRef.current = window.setTimeout(() => {
-      if (activeFocus === 'full') {
+      if (activeFocus === 'full' && isSeatedRef.current) {
         setFacing('work');
-        setAction('typing');
+        setAction(isReducedMotion ? 'seated-idle' : 'typing');
       } else {
         setAction('presenting');
       }
-    }, 3000);
-  }, [activeFocus, showTemporarySpeech]);
+    }, 3400);
+  }, [activeFocus, clearMotionTimers, isReducedMotion, showTemporarySpeech]);
 
   useEffect(() => {
     return () => {
-      clearTimer(locomotionTimerRef);
+      clearMotionTimers();
       clearTimer(speechTimerRef);
-      clearTimer(petTimerRef);
     };
-  }, []);
+  }, [clearMotionTimers]);
 
-  const isSeated =
-    (activeFocus === 'full' || activeFocus === 'desk') &&
-    action !== 'entering' &&
-    action !== 'walking' &&
-    action !== 'petting' &&
-    Math.abs(position.x - getWaypointForFocus('full').x) < 10;
-
-  const isCarryingBox = action === 'entering';
+  const isFacingMonitor = isSeated && facing === 'work';
   const isMugInHand = isSeated && action === 'coffee-sip';
   const chairSlideOffset = isSeated ? 0 : 12;
   const headphonesMode: HeadphonesMode = getHeadphonesMode(phaseId);
 
   const gaze: GazeDirection = useMemo(() => {
-    if (action === 'walking' || action === 'entering') return 'center';
+    if (action === 'walking') return 'center';
     if (hoverTitle) return resolveGazeFromHoverTitle(hoverTitle);
     if (activeFocus === 'shelves') return 'up-left';
     if (activeFocus === 'wall') return 'up';
@@ -379,7 +386,7 @@ export function useStudioCharacter({
     action,
     walkDurationMs,
     isSeated,
-    isCarryingBox,
+    isFacingMonitor,
     isMugInHand,
     chairSlideOffset,
     headphonesMode,
@@ -389,6 +396,7 @@ export function useStudioCharacter({
     equippedOutfit,
     equippedHat,
     tryOnTick,
+    followStudioPoint,
     triggerPetInteraction,
     tryOnOutfit,
     tryOnHat,

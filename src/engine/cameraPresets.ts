@@ -38,7 +38,7 @@ export const CAMERA_PRESETS: Record<CameraFocusId, CameraPreset> = {
     label: 'The Desk',
     shortLabel: 'Desk',
     shortcut: '1',
-    description: 'About Razwan, live dual monitors, architect lamp, and résumé.',
+    description: 'About Razwan, 43" curved ultrawide monitor, architect lamp, and résumé.',
     scale: 1.48,
     translateXPercent: 0,
     translateYPercent: -10,

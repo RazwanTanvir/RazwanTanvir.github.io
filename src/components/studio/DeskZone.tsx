@@ -75,7 +75,7 @@ export function DeskZone({
         onMouseMove={(e) =>
           onHover({
             title: 'The Desk · About Me',
-            subtitle: 'Dual monitors, story, tools & downloadable résumé',
+            subtitle: '43" curved ultrawide workspace, story, tools & résumé',
             badge: 'Zone 1',
             clientX: e.clientX,
             clientY: e.clientY,
@@ -83,116 +83,158 @@ export function DeskZone({
         }
         onMouseLeave={() => onHover(null)}
       >
-        {/* Front Tapered Mid-Century Walnut Legs */}
-        <g stroke="#2B2523" strokeWidth="1.8" strokeLinejoin="round">
-          <polygon points="520,554 542,554 522,732 504,732" fill="#7B4D32" />
-          <polygon points="1058,554 1080,554 1096,732 1078,732" fill="#7B4D32" />
-          {/* Subtle brass foot caps */}
-          <polygon points="507,716 523,716 522,732 504,732" fill="#D4A359" />
-          <polygon points="1077,716 1093,716 1096,732 1078,732" fill="#D4A359" />
+        {/* Front Tapered Mid-Century Walnut Legs (Soft 3D Shaded) */}
+        <g stroke="#2B2523" strokeWidth="1.2" strokeOpacity="0.38" strokeLinejoin="round">
+          <polygon points="520,554 542,554 522,732 504,732" fill="url(#mat-walnut-front)" />
+          <polygon points="1058,554 1080,554 1096,732 1078,732" fill="url(#mat-walnut-front)" />
+          {/* Brushed brass foot caps */}
+          <polygon points="507,716 523,716 522,732 504,732" fill="url(#mat-gold-cylinder)" />
+          <polygon points="1077,716 1093,716 1096,732 1078,732" fill="url(#mat-gold-cylinder)" />
         </g>
 
-        {/* Solid Walnut Tabletop (Elevated 3/4 Plane + Chamfered Front Apron) */}
-        <polygon
-          points="514,508 1086,508 1106,544 494,544"
-          fill="#9E6A49"
-          stroke="#2B2523"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        {/* Warm tabletop wood grain & top light catch */}
-        <polygon points="522,512 1078,512 1092,538 508,538" fill="#A97452" opacity="0.55" />
-        <rect
-          x="494"
-          y="544"
-          width="612"
-          height="14"
-          rx="3"
-          fill="#76492F"
-          stroke="#2B2523"
-          strokeWidth="2"
-        />
-        {/* Subtle front chamfer highlight */}
-        <line x1="498" y1="546" x2="1102" y2="546" stroke="#C79A6B" strokeWidth="1.5" opacity="0.7" />
-
-        {/* Dual Monitor Stand & Support Arms */}
-        <g stroke="#2B2523" strokeWidth="1.8" strokeLinejoin="round">
-          <ellipse cx="755" cy="516" rx="34" ry="5.5" fill="#4A403C" />
-          <rect x="748" y="468" width="14" height="48" rx="3" fill="#3B3330" />
-          <path d="M752 480 L674 468" stroke="#3B3330" strokeWidth="6" strokeLinecap="round" />
-          <path d="M758 480 L832 468" stroke="#3B3330" strokeWidth="6" strokeLinecap="round" />
-        </g>
-
-        {/* Left Monitor: Live Bio & Status Card */}
-        <g id="desk-monitor-left">
-          <rect
-            x="598"
-            y="394"
-            width="134"
-            height="92"
-            rx="7"
-            fill="#2B2523"
-            stroke="#1A1615"
-            strokeWidth="2"
+        {/* Solid Satin Walnut Tabletop (3-Face 3D Bevel + Soft Shadow) */}
+        <g filter="url(#soft-shadow-md)">
+          <polygon
+            points="514,508 1086,508 1106,544 494,544"
+            fill="url(#mat-walnut-top)"
+            stroke="#3C2416"
+            strokeWidth="1.2"
+            strokeOpacity="0.45"
+            strokeLinejoin="round"
           />
-          <rect x="605" y="401" width="120" height="76" rx="4" fill="#FBF7F1" />
-          {/* Header bar */}
-          <rect x="605" y="401" width="120" height="14" rx="4" fill="#EFE6D8" />
-          <circle cx="614" cy="408" r="2.4" fill="#C86D51" />
-          <circle cx="622" cy="408" r="2.4" fill="#F4B860" />
-          <circle cx="630" cy="408" r="2.4" fill="#6E8B6B" />
-          {/* Live status indicator */}
-          <circle cx="716" cy="408" r="2.8" fill="#6E8B6B" className="anim-code-blink" />
-          {/* Profile card UI */}
-          <circle cx="626" cy="436" r="12" fill="#E8DCCB" stroke="#2B2523" strokeWidth="1.2" />
-          <circle cx="626" cy="433" r="5" fill="#8C5A3C" />
-          <path d="M618 445 Q626 439 634 445" fill="#1F7A7A" />
-          <rect x="644" y="427" width="66" height="6" rx="3" fill="#2B2523" opacity="0.82" />
-          <rect x="644" y="437" width="46" height="5" rx="2.5" fill="#1F7A7A" />
-          {/* Bio lines */}
-          <rect x="615" y="456" width="98" height="4" rx="2" fill="#D4C6B4" />
-          <rect x="615" y="464" width="82" height="4" rx="2" fill="#D4C6B4" />
-          {/* Monitor chin power LED */}
-          <circle cx="723" cy="482" r="1.4" fill="#6E8B6B" />
+          <rect
+            x="494"
+            y="544"
+            width="612"
+            height="14"
+            rx="3.5"
+            fill="url(#mat-walnut-front)"
+            stroke="#3C2416"
+            strokeWidth="1.2"
+            strokeOpacity="0.45"
+          />
+          {/* Crisp top bevel specular catch */}
+          <line x1="498" y1="544.5" x2="1102" y2="544.5" stroke="#F6DEC2" strokeWidth="1.6" opacity="0.65" />
+        </g>
+        {/* Brass & Espresso Studio Zone Nameplate on Left Apron (Never Obstructed by Character) */}
+        <g pointerEvents="none">
+          <rect x="546" y="545" width="118" height="12" rx="3" fill="#FBF7F1" stroke="#2B2523" strokeWidth="1" />
+          <text
+            x="605"
+            y="553.5"
+            textAnchor="middle"
+            fontSize="7.8"
+            fontWeight="700"
+            letterSpacing="1.3"
+            fontFamily="var(--font-mono)"
+            fill="#2B2523"
+          >
+            ABOUT · DESK
+          </text>
         </g>
 
-        {/* Right Primary Monitor: Live Code & Data Pipeline IDE */}
-        <g id="desk-monitor-right">
-          <rect
-            x="748"
-            y="382"
-            width="188"
-            height="104"
-            rx="7"
-            fill="#2B2523"
+        {/* Sleek Centered V-Stand for 43" Curved Ultrawide Monitor */}
+        <g stroke="#1C1817" strokeWidth="1.1" strokeOpacity="0.45" strokeLinejoin="round" filter="url(#soft-shadow-sm)">
+          <path d="M754 517 L800 509 L846 517 L836 520 L800 515 L764 520 Z" fill="url(#mat-brushed-metal)" />
+          <rect x="791" y="476" width="18" height="36" rx="3" fill="url(#mat-brushed-metal)" />
+        </g>
+
+        {/* Single 43-Inch Curved Ultrawide Monitor (Soft-3D Sculpted Metallic Bezel) */}
+        <g id="desk-curved-monitor-43" filter="url(#soft-shadow-md)">
+          <defs>
+            <clipPath id="curved-screen-clip">
+              <path d="M624 383 Q800 374 976 383 L972 478 Q800 470 628 478 Z" />
+            </clipPath>
+          </defs>
+
+          {/* Curved Outer Brushed Metallic Bezel */}
+          <path
+            d="M616 376 Q800 366 984 376 L980 486 Q800 477 620 486 Z"
+            fill="url(#mat-brushed-metal)"
             stroke="#1A1615"
-            strokeWidth="2"
+            strokeWidth="1.4"
+            strokeOpacity="0.65"
+            strokeLinejoin="round"
           />
-          <rect x="755" y="389" width="174" height="88" rx="4" fill="#1E242B" />
-          {/* IDE Sidebar */}
-          <rect x="755" y="389" width="26" height="88" rx="3" fill="#171C22" />
-          <rect x="761" y="399" width="14" height="3.5" rx="1.5" fill="#5CC8D7" opacity="0.8" />
-          <rect x="761" y="408" width="11" height="3.5" rx="1.5" fill="#7D8A99" opacity="0.6" />
-          <rect x="761" y="417" width="13" height="3.5" rx="1.5" fill="#7D8A99" opacity="0.6" />
-          <rect x="761" y="426" width="10" height="3.5" rx="1.5" fill="#F4B860" opacity="0.7" />
-          {/* Code Lines */}
-          <rect x="790" y="399" width="34" height="4" rx="2" fill="#5CC8D7" />
-          <rect x="829" y="399" width="48" height="4" rx="2" fill="#F4B860" />
-          <rect x="798" y="409" width="24" height="4" rx="2" fill="#E29D86" />
-          <rect x="827" y="409" width="66" height="4" rx="2" fill="#D8E2EC" opacity="0.8" />
-          <rect x="798" y="419" width="54" height="4" rx="2" fill="#94B08E" />
-          <rect x="857" y="419" width="38" height="4" rx="2" fill="#5CC8D7" opacity="0.85" />
-          <rect x="790" y="429" width="42" height="4" rx="2" fill="#D8E2EC" opacity="0.65" />
-          {/* Blinking IDE Cursor */}
-          <rect x="836" y="428" width="4" height="6" rx="1" fill="#F4B860" className="anim-code-blink" />
-          {/* Bottom Mini Pipeline Strip (ETL -> QA -> FHIR) */}
-          <rect x="789" y="445" width="132" height="24" rx="4" fill="#252E38" />
-          <line x1="812" y1="457" x2="898" y2="457" stroke="#5CC8D7" strokeWidth="1.6" strokeDasharray="3 3" />
-          <circle cx="810" cy="457" r="5" fill="#C86D51" />
-          <circle cx="855" cy="457" r="5" fill="#F4B860" className="anim-code-blink" />
-          <circle cx="900" cy="457" r="5" fill="#2FA4A4" />
-          {/* Monitor chin LED */}
-          <circle cx="927" cy="482" r="1.4" fill="#5CC8D7" />
+
+          {/* Top & Bottom Curved Metallic Rim Sheen */}
+          <path
+            d="M620 376.5 Q800 366.8 980 376.5"
+            fill="none"
+            stroke="#9C928C"
+            strokeWidth="1.4"
+            strokeOpacity="0.65"
+          />
+          <path
+            d="M622 483 Q800 474 978 483"
+            fill="none"
+            stroke="#736862"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+
+          {/* Ultrawide Split-Screen Workspace Clipped to Curved Panel */}
+          <g clipPath="url(#curved-screen-clip)">
+            <rect x="616" y="370" width="368" height="118" fill="#1B2128" />
+
+            {/* Left Ultrawide Pane: Live Bio & Status Card */}
+            <rect x="628" y="384" width="96" height="88" rx="4" fill="#FBF7F1" />
+            <rect x="628" y="384" width="96" height="14" rx="3" fill="#EFE6D8" />
+            <circle cx="636" cy="391" r="2.2" fill="#C86D51" />
+            <circle cx="643" cy="391" r="2.2" fill="#F4B860" />
+            <circle cx="650" cy="391" r="2.2" fill="#6E8B6B" />
+            <circle cx="716" cy="391" r="2.6" fill="#6E8B6B" className="anim-code-blink" />
+            <circle cx="646" cy="416" r="10" fill="#E8DCCB" stroke="#2B2523" strokeWidth="1.1" />
+            <circle cx="646" cy="414" r="4.2" fill="#8C5A3C" />
+            <path d="M639 424 Q646 419 653 424" fill="#1F7A7A" />
+            <rect x="661" y="409" width="52" height="5" rx="2.5" fill="#2B2523" opacity="0.82" />
+            <rect x="661" y="418" width="38" height="4.5" rx="2" fill="#1F7A7A" />
+            <rect x="636" y="435" width="78" height="3.8" rx="1.8" fill="#D4C6B4" />
+            <rect x="636" y="443" width="68" height="3.8" rx="1.8" fill="#D4C6B4" />
+            <rect x="636" y="451" width="54" height="3.8" rx="1.8" fill="#D4C6B4" />
+
+            {/* Center Ultrawide Pane: Code Editor & Live Data Pipeline */}
+            <rect x="730" y="382" width="154" height="90" rx="4" fill="#1E252D" />
+            {/* IDE Sidebar */}
+            <rect x="730" y="382" width="22" height="90" fill="#161C22" />
+            <rect x="735" y="392" width="12" height="3.2" rx="1.4" fill="#5CC8D7" opacity="0.85" />
+            <rect x="735" y="400" width="9" height="3.2" rx="1.4" fill="#7D8A99" opacity="0.6" />
+            <rect x="735" y="408" width="11" height="3.2" rx="1.4" fill="#7D8A99" opacity="0.6" />
+            <rect x="735" y="416" width="10" height="3.2" rx="1.4" fill="#F4B860" opacity="0.75" />
+            {/* Code Lines */}
+            <rect x="760" y="392" width="32" height="3.8" rx="1.8" fill="#5CC8D7" />
+            <rect x="797" y="392" width="46" height="3.8" rx="1.8" fill="#F4B860" />
+            <rect x="768" y="402" width="22" height="3.8" rx="1.8" fill="#E29D86" />
+            <rect x="795" y="402" width="62" height="3.8" rx="1.8" fill="#D8E2EC" opacity="0.8" />
+            <rect x="768" y="412" width="48" height="3.8" rx="1.8" fill="#94B08E" />
+            <rect x="821" y="412" width="36" height="3.8" rx="1.8" fill="#5CC8D7" opacity="0.85" />
+            <rect x="760" y="422" width="38" height="3.8" rx="1.8" fill="#D8E2EC" opacity="0.65" />
+            <rect x="803" y="421" width="3.8" height="5.5" rx="1" fill="#F4B860" className="anim-code-blink" />
+            {/* Pipeline Strip (ETL -> QA -> FHIR) */}
+            <rect x="758" y="438" width="118" height="24" rx="4" fill="#252F3A" />
+            <line x1="776" y1="450" x2="858" y2="450" stroke="#5CC8D7" strokeWidth="1.6" strokeDasharray="3 3" />
+            <circle cx="776" cy="450" r="4.8" fill="#C86D51" />
+            <circle cx="817" cy="450" r="4.8" fill="#F4B860" className="anim-code-blink" />
+            <circle cx="858" cy="450" r="4.8" fill="#2FA4A4" />
+
+            {/* Right Ultrawide Pane: Data Quality & System Metrics */}
+            <rect x="890" y="384" width="82" height="88" rx="4" fill="#171D24" />
+            <rect x="898" y="394" width="42" height="4" rx="1.5" fill="#5CC8D7" opacity="0.85" />
+            <rect x="898" y="403" width="60" height="3" rx="1.5" fill="#7D8A99" opacity="0.55" />
+            {/* Live bar sparkline */}
+            <rect x="899" y="438" width="8" height="22" rx="1.5" fill="#1F7A7A" />
+            <rect x="911" y="428" width="8" height="32" rx="1.5" fill="#2FA4A4" />
+            <rect x="923" y="433" width="8" height="27" rx="1.5" fill="#5CC8D7" />
+            <rect x="935" y="420" width="8" height="40" rx="1.5" fill="#F4B860" />
+            <rect x="947" y="425" width="8" height="35" rx="1.5" fill="#6E8B6B" />
+            <rect x="959" y="416" width="8" height="44" rx="1.5" fill="#C86D51" />
+
+            {/* Subtle curved screen gloss reflection */}
+            <polygon points="622,378 708,376 664,476 622,476" fill="#FFFFFF" opacity="0.05" />
+          </g>
+
+          {/* Power status LED centered softly on curved bezel chin */}
+          <circle cx="964" cy="480" r="1.5" fill="#5CC8D7" />
         </g>
 
         {/* Warm Oat Leather Desk Blotter Mat */}
@@ -236,28 +278,31 @@ export function DeskZone({
         <ellipse cx="868" cy="531" rx="11" ry="5.5" fill="#F6EFE6" stroke="#2B2523" strokeWidth="1.5" />
         <line x1="868" y1="526" x2="868" y2="530" stroke="#2B2523" strokeWidth="1.2" />
 
-        {/* Glazed Terracotta Coffee Mug + Rising Steam (Transfers seamlessly into character's hand during sips) */}
+        {/* Glazed 3D Ceramic Terracotta Coffee Mug + Rising Steam */}
         {!isMugInHand && (
-          <g id="desk-coffee-mug">
-            <ellipse cx="932" cy="530" rx="14" ry="3.6" fill="#2B2523" opacity="0.2" />
-            {/* Mug handle */}
+          <g id="desk-coffee-mug" filter="url(#soft-shadow-sm)">
+            <ellipse cx="932" cy="530" rx="14" ry="3.6" fill="#2B2523" opacity="0.22" />
             <path
               d="M944 507 C953 507 953 522 944 522"
               fill="none"
-              stroke="#C86D51"
-              strokeWidth="3.2"
+              stroke="#B4573E"
+              strokeWidth="3.6"
             />
-            <path
-              d="M944 507 C953 507 953 522 944 522"
-              fill="none"
-              stroke="#2B2523"
-              strokeWidth="1.2"
+            <rect
+              x="920"
+              y="502"
+              width="24"
+              height="27"
+              rx="5"
+              fill="url(#mat-terracotta-cyl)"
+              stroke="#5A281A"
+              strokeWidth="1"
+              strokeOpacity="0.45"
             />
-            {/* Mug cylinder */}
-            <rect x="920" y="502" width="24" height="27" rx="4" fill="#C86D51" stroke="#2B2523" strokeWidth="1.6" />
-            <ellipse cx="932" cy="503" rx="12" ry="3.5" fill="#F6EFE6" stroke="#2B2523" strokeWidth="1.4" />
+            {/* Glaze specular highlight */}
+            <rect x="926" y="507" width="3" height="16" rx="1.5" fill="#FFFFFF" opacity="0.32" />
+            <ellipse cx="932" cy="503" rx="12" ry="3.5" fill="#F6EFE6" stroke="#5A281A" strokeWidth="0.9" strokeOpacity="0.45" />
             <ellipse cx="932" cy="503.5" rx="8.5" ry="2" fill="#4A2E21" />
-            {/* Rising procedural steam wisps */}
             <g fill="none" stroke="#FBF7F1" strokeWidth="2" strokeLinecap="round" opacity={steamOpacity}>
               <path d="M926 497 Q923 489 927 482" className="anim-steam-1" />
               <path d="M933 496 Q936 487 932 479" className="anim-steam-2" />
@@ -336,24 +381,25 @@ export function DeskZone({
       >
         {/* Invisible comfortable click target */}
         <rect x="500" y="372" width="98" height="156" fill="transparent" />
-        {/* Lamp Base */}
-        <ellipse cx="534" cy="524" rx="22" ry="6" fill="#1F7A7A" stroke="#2B2523" strokeWidth="1.8" />
-        <ellipse cx="534" cy="520" rx="16" ry="4" fill="#2FA4A4" stroke="#2B2523" strokeWidth="1.4" />
-        {/* Lower & Upper Articulated Brass Arms */}
-        <line x1="534" y1="518" x2="514" y2="452" stroke="#D4A359" strokeWidth="5" strokeLinecap="round" />
-        <line x1="534" y1="518" x2="514" y2="452" stroke="#2B2523" strokeWidth="1.4" strokeLinecap="round" />
-        <line x1="514" y1="452" x2="560" y2="394" stroke="#D4A359" strokeWidth="4.6" strokeLinecap="round" />
-        <line x1="514" y1="452" x2="560" y2="394" stroke="#2B2523" strokeWidth="1.3" strokeLinecap="round" />
-        {/* Elbow Joint Rivet */}
-        <circle cx="514" cy="452" r="5" fill="#2B2523" stroke="#D4A359" strokeWidth="1.8" />
-        {/* Lamp Dome Shade */}
-        <path
-          d="M554 388 C568 380 588 394 590 416 L552 426 C546 408 548 393 554 388 Z"
-          fill="#1F7A7A"
-          stroke="#2B2523"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
+        {/* Sculpted 3D Lamp Base & Brushed Brass Arms */}
+        <g filter="url(#soft-shadow-sm)">
+          <ellipse cx="534" cy="524" rx="22" ry="6" fill="url(#mat-teal-gloss)" stroke="#124A4A" strokeWidth="1.1" strokeOpacity="0.5" />
+          <ellipse cx="534" cy="520" rx="16" ry="4" fill="#3DB2B2" opacity="0.85" />
+          <line x1="534" y1="518" x2="514" y2="452" stroke="url(#mat-gold-metallic)" strokeWidth="5.2" strokeLinecap="round" />
+          <line x1="514" y1="452" x2="560" y2="394" stroke="url(#mat-gold-metallic)" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="514" cy="452" r="5.2" fill="#2B2523" stroke="#E9BE6B" strokeWidth="1.8" />
+          {/* Glossy 3D Enamel Teal Dome Shade */}
+          <path
+            d="M554 388 C568 380 588 394 590 416 L552 426 C546 408 548 393 554 388 Z"
+            fill="url(#mat-teal-gloss)"
+            stroke="#124A4A"
+            strokeWidth="1.2"
+            strokeOpacity="0.55"
+            strokeLinejoin="round"
+          />
+          {/* Dome specular highlight curve */}
+          <path d="M556 394 Q564 388 573 398" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.38" />
+        </g>
         {/* Glowing Warm Bulb Rim Under Shade */}
         <ellipse
           cx="571"
@@ -363,13 +409,14 @@ export function DeskZone({
           transform="rotate(-14 571 421)"
           fill={lighting.isLampOn ? '#FFE2A8' : '#D6C8B6'}
           stroke="#2B2523"
-          strokeWidth="1.4"
+          strokeWidth="1"
+          strokeOpacity="0.45"
         />
         {lighting.effectiveLampIntensity > 0.05 && (
           <circle
             cx="572"
             cy="423"
-            r="9"
+            r="9.5"
             fill="#FFF7DB"
             opacity={lighting.effectiveLampIntensity}
           />

@@ -469,7 +469,11 @@
 }
 
 .char-walking-body {
-  animation: char-walk-bob 0.34s ease-in-out infinite;
+  animation: char-walk-bob 0.42s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+.char-turn-ease {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes char-leg-swing {

@@ -24,7 +24,7 @@ interface SupportingFloorLifeInput {
  * - Right Foreground Studio Door Trim & Vintage Teal Wall Mailbox (Flag Flips on Hover!)
  */
 export function SupportingWallProps({
-  lighting,
+  lighting: _lighting,
   onSelectFocus,
   onHover,
 }: SupportingWallPropsInput) {
@@ -114,19 +114,14 @@ export function SupportingWallProps({
         }
         onMouseLeave={() => onHover(null)}
       >
-        {/* Board shadow */}
-        <rect
-          x={1118 + lighting.shadowDx * 0.22}
-          y={130 + lighting.shadowDy * 0.25}
-          width="206"
-          height="214"
-          rx="8"
-          fill={lighting.shadowColor}
-        />
-        {/* Oak outer frame */}
-        <rect x="1118" y="130" width="206" height="214" rx="8" fill="#B57E59" stroke="#2B2523" strokeWidth="1.8" />
-        {/* Matte off-white dry-erase surface */}
-        <rect x="1126" y="138" width="190" height="196" rx="4" fill="#FBF8F3" stroke="#2B2523" strokeWidth="1.2" />
+        {/* 3D Mitered Oak Whiteboard Frame + Soft Wall Shadow */}
+        <g filter="url(#soft-shadow-md)">
+          <rect x="1118" y="130" width="206" height="214" rx="9" fill="url(#mat-oak-frame)" stroke="#6A412A" strokeWidth="1.2" strokeOpacity="0.45" />
+          {/* Glossy off-white dry-erase recessed panel */}
+          <rect x="1126" y="138" width="190" height="196" rx="4.5" fill="#FBF8F3" stroke="#8C5A3C" strokeWidth="1" strokeOpacity="0.35" />
+          {/* Subtle diagonal glass sheen across whiteboard */}
+          <polygon points="1128,140 1205,140 1152,332 1128,332" fill="#FFFFFF" opacity="0.45" pointerEvents="none" />
+        </g>
 
         {/* Calendar / Availability Header Strip */}
         <rect x="1136" y="148" width="170" height="26" rx="5" fill="#EFE6D8" />
@@ -176,6 +171,32 @@ export function SupportingWallProps({
         <polygon points="1560,180 1600,152 1600,775 1560,746" fill="#EFE6D8" stroke="#2B2523" strokeWidth="1.6" />
         <polygon points="1576,192 1600,175 1600,758 1576,742" fill="#C79A6B" stroke="#2B2523" strokeWidth="1.5" />
 
+        {/* Crisp CONTACT Doorframe Plaque Mounted Cleanly Above Wall Mailbox */}
+        <g transform="translate(1565, 378) skewY(-10)" pointerEvents="none" style={{ userSelect: 'none' }}>
+          <rect
+            x="-31"
+            y="-12"
+            width="62"
+            height="18"
+            rx="4"
+            fill="#D7EDED"
+            stroke="#1F7A7A"
+            strokeWidth="1.3"
+          />
+          <text
+            x="0"
+            y="0.5"
+            textAnchor="middle"
+            fontSize="9"
+            fontWeight="700"
+            letterSpacing="1.1"
+            fontFamily="var(--font-display)"
+            fill="#155858"
+          >
+            CONTACT
+          </text>
+        </g>
+
         {/* Vintage Matte-Teal Wall Mailbox (Clicking opens Contact!) */}
         <g
           role="button"
@@ -202,22 +223,21 @@ export function SupportingWallProps({
         >
           {/* Invisible comfortable hit area */}
           <rect x="1532" y="380" width="68" height="120" fill="transparent" />
-          {/* Mailbox Shadow */}
-          <polygon points="1548,412 1592,424 1592,494 1548,478" fill="#2B2523" opacity="0.2" />
-          {/* Mailbox Body */}
-          <path
-            d="M1546 410 Q1568 394 1588 416 V484 L1546 468 Z"
-            fill="#1F7A7A"
-            stroke="#2B2523"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          {/* Mail Slot + Cream Envelope Peeking Out */}
-          <polygon points="1552,422 1581,431 1581,437 1552,428" fill="#155858" />
-          <polygon points="1555,416 1577,423 1577,433 1555,426" fill="#FBF7F1" stroke="#2B2523" strokeWidth="1.1" />
-          <polyline points="1555,416 1566,426 1577,423" fill="none" stroke="#C86D51" strokeWidth="1.2" />
-          {/* Brass "MAIL" Badge */}
-          <polygon points="1554,446 1578,454 1578,464 1554,456" fill="#D4A359" stroke="#2B2523" strokeWidth="1" />
+          {/* Glossy 3D Teal Wall Mailbox Body */}
+          <g filter="url(#soft-shadow-sm)">
+            <path
+              d="M1546 410 Q1568 394 1588 416 V484 L1546 468 Z"
+              fill="url(#mat-teal-gloss)"
+              stroke="#124A4A"
+              strokeWidth="1.3"
+              strokeOpacity="0.55"
+              strokeLinejoin="round"
+            />
+            <polygon points="1552,422 1581,431 1581,437 1552,428" fill="#0F4242" />
+            <polygon points="1555,416 1577,423 1577,433 1555,426" fill="#FBF7F1" stroke="#2B2523" strokeWidth="0.9" strokeOpacity="0.45" />
+            <polyline points="1555,416 1566,426 1577,423" fill="none" stroke="#C86D51" strokeWidth="1.2" />
+            <polygon points="1554,446 1578,454 1578,464 1554,456" fill="url(#mat-gold-metallic)" stroke="#6B4716" strokeWidth="0.9" strokeOpacity="0.5" />
+          </g>
           {/* Playful Flip-Up Terracotta Flag */}
           <g className="mailbox-flag">
             <rect x="1541" y="426" width="4" height="24" rx="1.5" fill="#C86D51" stroke="#2B2523" strokeWidth="1" />
@@ -268,56 +288,59 @@ export function SupportingFloorLife({
           <line x1="270" y1="680" x2="334" y2="680" stroke="#6A412A" strokeWidth="4" />
         </g>
 
-        {/* Foliage Stems & Fenestrated Leaves (Slow Organic Breathing Sway) */}
-        <g className="anim-leaf-slow">
-          <path d="M302 612 Q284 560 258 538" fill="none" stroke="#4E6B4C" strokeWidth="4" strokeLinecap="round" />
+        {/* Sculpted 3D Monstera Foliage Leaves */}
+        <g className="anim-leaf-slow" filter="url(#soft-shadow-sm)">
+          <path d="M302 612 Q284 560 258 538" fill="none" stroke="#3E593C" strokeWidth="4.2" strokeLinecap="round" />
           <path
             d="M258 538 C234 522 230 554 252 572 C266 582 280 564 258 538 Z"
-            fill="#6E8B6B"
-            stroke="#2B2523"
-            strokeWidth="1.6"
+            fill="url(#mat-leaf-3d)"
+            stroke="#2E422C"
+            strokeWidth="1.1"
+            strokeOpacity="0.45"
           />
-          <path d="M302 612 Q296 544 294 494" fill="none" stroke="#4E6B4C" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M302 612 Q296 544 294 494" fill="none" stroke="#3E593C" strokeWidth="4.2" strokeLinecap="round" />
           <path
             d="M294 494 C266 472 258 518 286 540 C316 548 330 502 294 494 Z"
-            fill="#5E7D5B"
-            stroke="#2B2523"
-            strokeWidth="1.6"
+            fill="url(#mat-leaf-3d)"
+            stroke="#2E422C"
+            strokeWidth="1.1"
+            strokeOpacity="0.45"
           />
-          {/* Leaf fenestration vein */}
-          <line x1="292" y1="504" x2="290" y2="532" stroke="#94B08E" strokeWidth="1.6" />
+          <line x1="292" y1="504" x2="290" y2="532" stroke="#B7D1B2" strokeWidth="1.6" strokeLinecap="round" />
         </g>
 
-        <g className="anim-leaf-alt">
-          <path d="M304 612 Q328 552 348 524" fill="none" stroke="#4E6B4C" strokeWidth="4" strokeLinecap="round" />
+        <g className="anim-leaf-alt" filter="url(#soft-shadow-sm)">
+          <path d="M304 612 Q328 552 348 524" fill="none" stroke="#3E593C" strokeWidth="4.2" strokeLinecap="round" />
           <path
             d="M348 524 C324 504 316 544 338 564 C364 570 374 532 348 524 Z"
-            fill="#7E9E7A"
-            stroke="#2B2523"
-            strokeWidth="1.6"
+            fill="url(#mat-leaf-3d)"
+            stroke="#2E422C"
+            strokeWidth="1.1"
+            strokeOpacity="0.45"
           />
-          <path d="M304 614 Q340 582 366 576" fill="none" stroke="#4E6B4C" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M304 614 Q340 582 366 576" fill="none" stroke="#3E593C" strokeWidth="3.6" strokeLinecap="round" />
           <path
             d="M366 576 C346 560 338 590 358 604 C376 608 386 586 366 576 Z"
-            fill="#6E8B6B"
-            stroke="#2B2523"
-            strokeWidth="1.6"
+            fill="url(#mat-leaf-3d)"
+            stroke="#2E422C"
+            strokeWidth="1.1"
+            strokeOpacity="0.45"
           />
         </g>
 
-        {/* Ribbed Terracotta Planter Pot */}
-        <polygon
-          points="268,608 336,608 328,670 276,670"
-          fill="#C86D51"
-          stroke="#2B2523"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <rect x="262" y="598" width="80" height="13" rx="4" fill="#D97E62" stroke="#2B2523" strokeWidth="1.8" />
-        {/* Subtle vertical ceramic ribbing */}
-        <line x1="286" y1="612" x2="290" y2="668" stroke="#A8533B" strokeWidth="1.5" opacity="0.6" />
-        <line x1="302" y1="612" x2="302" y2="668" stroke="#A8533B" strokeWidth="1.5" opacity="0.6" />
-        <line x1="318" y1="612" x2="314" y2="668" stroke="#A8533B" strokeWidth="1.5" opacity="0.6" />
+        {/* 3D Glazed Ribbed Terracotta Planter Pot */}
+        <g filter="url(#soft-shadow-md)">
+          <polygon
+            points="268,608 336,608 328,670 276,670"
+            fill="url(#mat-terracotta-cyl)"
+            stroke="#6B2F1F"
+            strokeWidth="1.2"
+            strokeOpacity="0.45"
+            strokeLinejoin="round"
+          />
+          <rect x="262" y="598" width="80" height="13" rx="4.5" fill="url(#mat-terracotta-cyl)" stroke="#6B2F1F" strokeWidth="1.1" strokeOpacity="0.45" />
+          <rect x="280" y="614" width="6" height="48" rx="3" fill="#FFFFFF" opacity="0.18" />
+        </g>
       </g>
 
       {/* ==================== COZY PET CUSHION & STUDIO PET COMPANION ==================== */}
@@ -354,15 +377,15 @@ export function SupportingFloorLife({
           fill="#2B2523"
           opacity={lighting.isNightMood ? 0.38 : 0.2}
         />
-        {/* Quilted Round Oat/Terracotta Cushion */}
-        <ellipse cx="1222" cy="712" rx="70" ry="26" fill="#E8DCCB" stroke="#2B2523" strokeWidth="1.8" />
-        <ellipse cx="1222" cy="706" rx="58" ry="19" fill="#F6EFE6" stroke="#C86D51" strokeWidth="2" strokeDasharray="6 4" />
+        {/* Plush Pillow-Shaded Quilted Cushion */}
+        <g filter="url(#soft-shadow-md)">
+          <ellipse cx="1222" cy="712" rx="70" ry="26" fill="url(#mat-cushion-3d)" stroke="#8C7B68" strokeWidth="1.2" strokeOpacity="0.45" />
+          <ellipse cx="1222" cy="705" rx="58" ry="19" fill="#FBF7F0" stroke="#C86D51" strokeWidth="1.8" strokeDasharray="6 4" strokeOpacity="0.72" />
+        </g>
 
-        {/* Curled-Up Warm Studio Companion (Cat or Dog Variant) */}
-        <g className="anim-leaf-slow">
-          {/* Curled body */}
-          <ellipse cx="1220" cy="698" rx="34" ry="18" fill="#D4956A" stroke="#2B2523" strokeWidth="1.8" />
-          {/* Tail tucked around front */}
+        {/* Plush 3D Curled-Up Warm Studio Companion */}
+        <g className="anim-leaf-slow" filter="url(#soft-shadow-sm)">
+          <ellipse cx="1220" cy="698" rx="34" ry="18" fill="url(#mat-cat-fur-3d)" stroke="#6B3D22" strokeWidth="1.2" strokeOpacity="0.48" />
           <path
             d="M1248 702 C1262 706 1254 716 1234 714"
             fill="none"
@@ -370,31 +393,22 @@ export function SupportingFloorLife({
             strokeWidth="7"
             strokeLinecap="round"
           />
-          <path
-            d="M1248 702 C1262 706 1254 716 1234 714"
-            fill="none"
-            stroke="#2B2523"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          {/* Head */}
-          <circle cx="1196" cy="692" r="15" fill="#DFAA82" stroke="#2B2523" strokeWidth="1.8" />
+          <circle cx="1196" cy="692" r="15" fill="url(#mat-cat-fur-3d)" stroke="#6B3D22" strokeWidth="1.2" strokeOpacity="0.48" />
           {petType === 'cat' ? (
             <>
-              <polygon points="1184,684 1182,670 1194,679" fill="#D4956A" stroke="#2B2523" strokeWidth="1.6" />
-              <polygon points="1202,678 1212,670 1210,685" fill="#D4956A" stroke="#2B2523" strokeWidth="1.6" />
+              <polygon points="1184,684 1182,670 1194,679" fill="url(#mat-cat-fur-3d)" stroke="#6B3D22" strokeWidth="1.1" strokeOpacity="0.48" />
+              <polygon points="1202,678 1212,670 1210,685" fill="url(#mat-cat-fur-3d)" stroke="#6B3D22" strokeWidth="1.1" strokeOpacity="0.48" />
               <circle cx="1196.5" cy="698" r="1.6" fill="#C86D51" />
             </>
           ) : (
             <>
-              <ellipse cx="1182" cy="694" rx="5.5" ry="10" transform="rotate(14 1182 694)" fill="#A66B46" stroke="#2B2523" strokeWidth="1.5" />
-              <ellipse cx="1210" cy="694" rx="5.5" ry="10" transform="rotate(-14 1210 694)" fill="#A66B46" stroke="#2B2523" strokeWidth="1.5" />
+              <ellipse cx="1182" cy="694" rx="5.5" ry="10" transform="rotate(14 1182 694)" fill="#A66B46" stroke="#6B3D22" strokeWidth="1.1" strokeOpacity="0.48" />
+              <ellipse cx="1210" cy="694" rx="5.5" ry="10" transform="rotate(-14 1210 694)" fill="#A66B46" stroke="#6B3D22" strokeWidth="1.1" strokeOpacity="0.48" />
               <ellipse cx="1196.5" cy="698" rx="3.5" ry="2.4" fill="#2B2523" />
             </>
           )}
-          {/* Peaceful closed-eye arcs */}
-          <path d="M1189 694 Q1192 697 1195 694" fill="none" stroke="#2B2523" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M1198 694 Q1201 697 1204 694" fill="none" stroke="#2B2523" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M1189 694 Q1192 697 1195 694" fill="none" stroke="#3B2418" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M1198 694 Q1201 697 1204 694" fill="none" stroke="#3B2418" strokeWidth="1.5" strokeLinecap="round" />
         </g>
 
         {/* Floating Terracotta Heart Feedback on Click */}
